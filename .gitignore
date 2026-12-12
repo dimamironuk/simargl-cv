@@ -53,3 +53,9 @@ datasets/
 /training/storage/
 /training/reports/
 /training/.media-env/
+
+# Generated datasets
+GeneratedDatasets/
+GeneratedDatasetsArchive/
+.utmp/
+*.slnx
