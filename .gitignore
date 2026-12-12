@@ -40,3 +40,16 @@ __pycache__/
 runs/
 datasets/
 *.pt
+
+# Local storage and machine-specific state
+/training/archive/
+/training/pip-cache/
+/training/pip-temp/
+/training/venv_backup/
+/training/prepared_datasets/
+/training/practice_videos/*
+!/training/practice_videos/*.txt
+/training/last_training.json
+/training/storage/
+/training/reports/
+/training/.media-env/

@@ -1,1 +1,0 @@
-# SIMARGL YOLO Training

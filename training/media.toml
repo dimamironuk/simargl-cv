@@ -1,0 +1,9 @@
+[storage]
+inbox = "storage/inbox"
+reports = "reports/media"
+archive = "archive"
+sources = ["datasets", "prepared_datasets", "practice_videos", "runs", "last_training.json", "best.pt", "yolo26n.pt"]
+
+[preview]
+limit = 48
+size = 192
