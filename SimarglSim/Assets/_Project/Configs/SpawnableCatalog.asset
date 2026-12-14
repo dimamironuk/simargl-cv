@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027f649e31c82cb458aef18f6dcdb2e1, type: 3}
+  m_Name: SpawnableCatalog
+  m_EditorClassIdentifier: 
+  Models:
+  - Enabled: 1
+    Shape: 3
+    ClassId: 0
+    LabelName: geranium2
+    Prefab: {fileID: 5311176174035495448, guid: c9cd2ac4e4e519a419a1e5b72471f4af,
+      type: 3}
+    TargetSizeRangeMeters: {x: 2.5, y: 3.5}
+    SpeedRangeMs: {x: 38, y: 56}
+    AltitudeRangeMeters: {x: 45, y: 240}
+    FlightBehavior: 0
+    Archetype: 1
+    FlightProfile: {fileID: 11400000, guid: 8e14b3087b288f640a6d2dcc7293d2ea, type: 2}
+    SpawnWeight: 1
+  - Enabled: 1
+    Shape: 3
+    ClassId: 1
+    LabelName: kalibr
+    Prefab: {fileID: 6444422082409225941, guid: 4d603b5ddd30a5e428f76feb6303480d,
+      type: 3}
+    TargetSizeRangeMeters: {x: 6, y: 8.2}
+    SpeedRangeMs: {x: 190, y: 265}
+    AltitudeRangeMeters: {x: 30, y: 150}
+    FlightBehavior: 1
+    Archetype: 2
+    FlightProfile: {fileID: 11400000, guid: 5470860120a980f4c8a9eff41c3dfa7e, type: 2}
+    SpawnWeight: 1

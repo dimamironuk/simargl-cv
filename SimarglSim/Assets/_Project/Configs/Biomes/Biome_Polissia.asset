@@ -1,0 +1,652 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5609401661e4b85b54760fb838fa4e8, type: 3}
+  m_Name: Biome_Polissia
+  m_EditorClassIdentifier: 
+  Understory: {fileID: 11400000, guid: 7cb09005294581845bb0b9c27f85428f, type: 2}
+  Composition:
+    GrassCover: 0.48
+    InteriorVisibility: 125
+    Moss: {fileID: 2800000, guid: 809f2512a6b0062439806f743fe20667, type: 3}
+    MossNormals: {fileID: 2800000, guid: d512da52e0368ae4b878e5f36c17ceed, type: 3}
+    ForestCoverage: 0.79
+    PatchMetres: 105
+    Density: 1
+    CrownSpacing: 0.42
+    Treeline: 1
+    UnderstoryReduction: 0.7
+    ClearingRadiusOverride: 0
+    RidgeAmplitude: 0
+    ReliefMetres: 35
+    Fields: 0
+    ParcelMetres: {x: 165, y: 90}
+    FieldRotation: 18
+    FurrowSpacing: 0.74
+    CropColors: []
+  Seasonal:
+    WinterSnow: 0.9
+    AutumnLeafFall: 0.33
+    WinterGrass: 0.12
+    SummerGrass: {r: 0.42, g: 0.49, b: 0.26, a: 1}
+    AutumnGrass: {r: 0.68, g: 0.53, b: 0.26, a: 1}
+    WinterGrassColor: {r: 0.55, g: 0.46, b: 0.32, a: 1}
+  Surface:
+    HeightTransition: 0.37
+    MacroVariation: 0.48
+    MicroStrength: 0.32
+    MacroStart: 32
+    TriplanarSlope: 48
+    Relief: 0.028
+  Vegetation:
+    Enabled: 1
+    Clustering: 0.91
+    ColorVariation: 0.16
+    DetailMultiplier: 1
+    Response: 1
+    DistanceScale: 1
+  Water:
+    Profile: {fileID: 0}
+    Center: {x: 0.5, y: 0.5}
+    Extent: {x: 90, y: 65}
+    LocalHeight: 20
+    Rotation: 0
+    CarveDepth: 0
+    Frozen: 0
+  Snow:
+    Profile: {fileID: 0}
+    Enabled: 1
+    MinUp: 0.24
+    Smoothness: 0.34
+    MeltSeconds: 15
+    Freshness: 0.83
+  Lighting:
+    SunMultiplier: 1
+    Ambient: 1.55
+    ExposureOffset: -0.42
+    Visibility: 0.2
+    CloudShadow: 0.21
+    CloudDensity: 0.74
+    OverrideSun: 1
+    ElevationAzimuth: {x: 36, y: 112}
+  Effects:
+    GustStrength: 0.42
+    GustFrequency: 0.68
+    Turbulence: 0.48
+    DrySeconds: 24
+    WetSeconds: 5
+    PuddleStrength: 0.85
+    Precipitation: 1
+  Horizon:
+    Shape: 6
+    DistanceProfile:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Height: 18
+    Canopy: 16
+    Range: 2400
+    Frequency: 1
+    Color: {r: 0.21, g: 0.295, b: 0.199, a: 1}
+  DisplayName: "\u041F\u043E\u043B\u0456\u0441\u0441\u044F"
+  SelectionWeight: 1
+  VisualSeason: 1
+  TerrainShape:
+    HeightMultiplier: 0.57
+    NoiseScale: 3.1
+    Octaves: 5
+    Persistence: 0.43
+    Lacunarity: 2
+    HeightRemapCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.06
+        inSlope: 0
+        outSlope: 0.79
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0.85
+        inSlope: 0.79
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ClearingCount: 12
+    ClearingRadius: 8
+  TerrainLayers:
+  - Layer: {fileID: 8574412962073106934, guid: 7a8db56437438d64f87f745de7dc62f4, type: 2}
+    Tint: {r: 0.89, g: 1.04, b: 0.95, a: 1}
+    Enabled: 1
+    HeightRange: {x: 0, y: 1}
+    SlopeRange: {x: 0, y: 90}
+    NoiseScale: 11
+    BlendStrength: 1
+    TileSize: {x: 3.2, y: 3.2}
+    SurfaceWetness: 0
+    WoodlandAffinity: 0.48
+    AutumnLitter: 0
+    SnowLayer: 0
+    PuddleLayer: 0
+  - Layer: {fileID: 8574412962073106934, guid: 3397079b2ac51e54ca0bd55a549a11b8, type: 2}
+    Tint: {r: 0.56, g: 1.56, b: 0.76, a: 1}
+    Enabled: 1
+    HeightRange: {x: 0, y: 1}
+    SlopeRange: {x: 0, y: 90}
+    NoiseScale: 14
+    BlendStrength: 0.9
+    TileSize: {x: 3.6, y: 3.6}
+    SurfaceWetness: 0
+    WoodlandAffinity: -0.43
+    AutumnLitter: 0
+    SnowLayer: 0
+    PuddleLayer: 0
+  - Layer: {fileID: 8574412962073106934, guid: 0deb478fa9eea7f4b9fd1ab21e728e06, type: 2}
+    Tint: {r: 1.32, g: 1.31, b: 1.12, a: 1}
+    Enabled: 1
+    HeightRange: {x: 0, y: 1}
+    SlopeRange: {x: 0, y: 90}
+    NoiseScale: 17
+    BlendStrength: 0.34
+    TileSize: {x: 2.4, y: 2.4}
+    SurfaceWetness: 0
+    WoodlandAffinity: 0
+    AutumnLitter: 0
+    SnowLayer: 0
+    PuddleLayer: 0
+  Props:
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.55
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 1.7658001, g: 0.5103, b: 0.1944, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: 7f32996f16966b6469fdc6ee180bab04,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 4.2246804, y: 6.571725}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.66
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 1.8711667, g: 0.54075, b: 0.206, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: 19f2ea08d89c7954699355e926a96439,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 3.0247743, y: 4.7052045}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.77
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 1.9765334, g: 0.5712, b: 0.2176, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: 344b4997359314249a9ba7a1f1d0f876,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 4.2326217, y: 6.584078}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.88
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 2.0819001, g: 0.60165, b: 0.2292, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: c79fb44d57b2509498447d7b40987f98,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 4.376408, y: 6.8077464}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.99
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 2.1872668, g: 0.6321, b: 0.2408, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: abece37e2eb9dc64ba9acc8d12335c6c,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 3.3713398, y: 5.244306}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.55
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 2.2926335, g: 0.66255003, b: 0.2524, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: 69e86fcf90191a64baa6cee9e3ee003c,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 3.3310456, y: 5.181627}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 18, y: 28}
+      CrownWidth: 0.62
+      JuvenileChance: 0.15
+      AutumnLoss: 0.66
+      SummerTint: {r: 0.74, g: 0.81, b: 0.76, a: 1}
+      AutumnTint: {r: 2.3980002, g: 0.693, b: 0.264, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: f95156f974481524282344941fddaa96, type: 2}
+      - {fileID: 2100000, guid: a68cbf7ca2afb494f938f9fc150deb0a, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 691656609bcbff0458e48eb4ad663011, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 0.45
+    Prefab: {fileID: 5503166992987660084, guid: fc0f4d12ed4fc3a429942ed94e534a5f,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.09428572
+    ScaleRange: {x: 3.7146657, y: 5.7783685}
+    MaxSlopeAngle: 40
+    MinSpacing: 3.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 12, y: 21}
+      CrownWidth: 0.58
+      JuvenileChance: 0.22
+      AutumnLoss: 0.55
+      SummerTint: {r: 0.93, g: 0.96, b: 0.8, a: 1}
+      AutumnTint: {r: 2.0412, g: 0.7371, b: 0.14580001, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 0c3fa646d0e18f44682fd4d52148c1f3, type: 2}
+      - {fileID: 2100000, guid: 9a44ec1b0f3f9a24eb0b1d8778e681e5, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 2d3189f7c59c58e49a0758818271ffc1, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 3416579149820165379, guid: 67fc7923dbcf47447a74625d30aba72c,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.038
+    ScaleRange: {x: 2.313333, y: 4.0483327}
+    MaxSlopeAngle: 40
+    MinSpacing: 2.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 12, y: 21}
+      CrownWidth: 0.58
+      JuvenileChance: 0.22
+      AutumnLoss: 0.66
+      SummerTint: {r: 0.93, g: 0.96, b: 0.8, a: 1}
+      AutumnTint: {r: 2.163, g: 0.78108335, b: 0.15450001, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 9a44ec1b0f3f9a24eb0b1d8778e681e5, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 2d3189f7c59c58e49a0758818271ffc1, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 3416579149820165379, guid: 17cb153d775652d42a9b61419234b045,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.038
+    ScaleRange: {x: 2.0096815, y: 3.5169425}
+    MaxSlopeAngle: 40
+    MinSpacing: 2.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 12, y: 21}
+      CrownWidth: 0.58
+      JuvenileChance: 0.22
+      AutumnLoss: 0.77
+      SummerTint: {r: 0.93, g: 0.96, b: 0.8, a: 1}
+      AutumnTint: {r: 2.2848, g: 0.82506675, b: 0.1632, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 0c3fa646d0e18f44682fd4d52148c1f3, type: 2}
+      - {fileID: 2100000, guid: 9a44ec1b0f3f9a24eb0b1d8778e681e5, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 2d3189f7c59c58e49a0758818271ffc1, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 3416579149820165379, guid: 4da729d2d8eb9f54d8c32912c8b76df0,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.038
+    ScaleRange: {x: 2.1940432, y: 3.8395755}
+    MaxSlopeAngle: 40
+    MinSpacing: 2.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 12, y: 21}
+      CrownWidth: 0.58
+      JuvenileChance: 0.22
+      AutumnLoss: 0.88
+      SummerTint: {r: 0.93, g: 0.96, b: 0.8, a: 1}
+      AutumnTint: {r: 2.4066, g: 0.8690501, b: 0.17190002, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 0c3fa646d0e18f44682fd4d52148c1f3, type: 2}
+      - {fileID: 2100000, guid: 9a44ec1b0f3f9a24eb0b1d8778e681e5, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 2d3189f7c59c58e49a0758818271ffc1, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 3416579149820165379, guid: c2e80e24f0d8c45408da566bd5b3b964,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.038
+    ScaleRange: {x: 2.466318, y: 4.3160563}
+    MaxSlopeAngle: 40
+    MinSpacing: 2.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 12, y: 21}
+      CrownWidth: 0.58
+      JuvenileChance: 0.22
+      AutumnLoss: 0.99
+      SummerTint: {r: 0.93, g: 0.96, b: 0.8, a: 1}
+      AutumnTint: {r: 2.5284, g: 0.91303337, b: 0.1806, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 0c3fa646d0e18f44682fd4d52148c1f3, type: 2}
+      - {fileID: 2100000, guid: 9a44ec1b0f3f9a24eb0b1d8778e681e5, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: 2d3189f7c59c58e49a0758818271ffc1, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 3416579149820165379, guid: 620bbd58089cc524d87ebdf951a4c96d,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.038
+    ScaleRange: {x: 2.8273284, y: 4.947825}
+    MaxSlopeAngle: 40
+    MinSpacing: 2.3
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 9.3, y: 12.3}
+      CrownWidth: 0.88
+      JuvenileChance: 0.1
+      AutumnLoss: 1
+      SummerTint: {r: 1.04, g: 1.07, b: 0.96, a: 1}
+      AutumnTint: {r: 1.85, g: 0.72, b: 0.24, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: adbd4eedcf084b2478165f4d65d0cf3e, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: f23875b9e8571e142bae4f9a832f3ac4, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 5558300590805749655, guid: c8fc236edf2054f46be1a51ab5d4da1e,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.52
+    ScaleRange: {x: 0.9, y: 1.5}
+    MaxSlopeAngle: 43
+    MinSpacing: 3.6
+    BillboardDistance: 115
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 15.81, y: 20.91}
+      CrownWidth: 0.88
+      JuvenileChance: 0.1
+      AutumnLoss: 1
+      SummerTint: {r: 1.04, g: 1.07, b: 0.96, a: 1}
+      AutumnTint: {r: 1.85, g: 0.72, b: 0.24, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: adbd4eedcf084b2478165f4d65d0cf3e, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: f23875b9e8571e142bae4f9a832f3ac4, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 8058786686628336345, guid: e0c937ae3fd4b9143a0bcb2823c790c9,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.52
+    ScaleRange: {x: 0.9, y: 1.5}
+    MaxSlopeAngle: 43
+    MinSpacing: 3.6
+    BillboardDistance: 115
+    CastShadows: 1
+  - Plant:
+      Kind: 2
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 21.39, y: 28.29}
+      CrownWidth: 0.88
+      JuvenileChance: 0.1
+      AutumnLoss: 1
+      SummerTint: {r: 1.04, g: 1.07, b: 0.96, a: 1}
+      AutumnTint: {r: 1.85, g: 0.72, b: 0.24, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: adbd4eedcf084b2478165f4d65d0cf3e, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: f23875b9e8571e142bae4f9a832f3ac4, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 8414652850637615415, guid: 848bc7ed501fd9a4d9430688d12cd152,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.52
+    ScaleRange: {x: 0.9, y: 1.5}
+    MaxSlopeAngle: 43
+    MinSpacing: 3.6
+    BillboardDistance: 115
+    CastShadows: 1
+  Details:
+  - Kind: 6
+    Habitat: 0
+    BotanicalPrefab: {fileID: 6220068398210960724, guid: f0ff22026b600af41876dbac9c4eaf4e,
+      type: 3}
+    HeightMetres: {x: 0.13, y: 0.31}
+    Abundance: 1
+    Prefab: {fileID: 6220068398210960724, guid: f0ff22026b600af41876dbac9c4eaf4e,
+      type: 3}
+    Enabled: 1
+    DetailDensity: 13
+    DetailDistance: 37
+    HealthyColor: {r: 0.45, g: 0.65, b: 0.28, a: 1}
+    DryColor: {r: 0.65, g: 0.55, b: 0.32, a: 1}
+    MaxSlopeAngle: 35
+    ScaleRange: {x: 0.6, y: 1.2}
+  - Kind: 6
+    Habitat: 1
+    BotanicalPrefab: {fileID: 4349270402445016686, guid: 13c8d85d84e85594f81b8544c89eb12c,
+      type: 3}
+    HeightMetres: {x: 0.32, y: 0.55}
+    Abundance: 1
+    Prefab: {fileID: 4349270402445016686, guid: 13c8d85d84e85594f81b8544c89eb12c,
+      type: 3}
+    Enabled: 1
+    DetailDensity: 6
+    DetailDistance: 37
+    HealthyColor: {r: 0.45, g: 0.65, b: 0.28, a: 1}
+    DryColor: {r: 0.65, g: 0.55, b: 0.32, a: 1}
+    MaxSlopeAngle: 35
+    ScaleRange: {x: 0.6, y: 1.2}
+  Atmosphere:
+    AllowedWeather: 00000000010000000200000003000000040000000600000007000000
+    CloudSpeed: 12
+    CloudDirection: 35
+    WindStrength: 3
+    Wetness: 0.24
+    SnowCoverage: 0
+    WeatherWetnessInfluence: 1
+    WeatherSnowInfluence: 1
+    VegetationTint: {r: 1, g: 1, b: 1, a: 1}
+    GenerateHorizon: 1

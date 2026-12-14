@@ -1,0 +1,7 @@
+offset=(-39.01, -27.31) shadows=False wind=(0.82, 0.00, 0.57, 3.00) fog=False water=False frame=1123 streaming=True
+offset=(-40.80, -28.57) shadows=False wind=(0.82, 0.00, 0.57, 3.00) fog=False water=False frame=1135 streaming=True
+offset=(-69.67, -48.79) shadows=True wind=(0.82, 0.00, 0.57, 3.00) fog=True water=False frame=1839 streaming=True
+offset=(-86.29, -60.42) shadows=True wind=(0.82, 0.00, 0.57, 3.00) fog=True water=False frame=2310 streaming=True
+offset=(-24.48, -17.14) shadows=True wind=(0.82, 0.00, 0.57, 3.00) fog=True water=False frame=718 streaming=True
+offset=(-44.19, -30.94) shadows=True wind=(0.82, 0.00, 0.57, 3.00) fog=True water=False frame=1323 streaming=True
+offset=(-59.93, -41.97) shadows=True wind=(0.82, 0.00, 0.57, 3.00) fog=True water=True frame=1676 streaming=True

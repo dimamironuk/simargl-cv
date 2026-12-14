@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97628a125d05cc447b9fc57bad27c9a8, type: 3}
+  m_Name: geranium2_FlightProfile
+  m_EditorClassIdentifier: 
+  archetype: 1
+  allowedPatterns: 15
+  speedRangeMs: {x: 38, y: 56}
+  altitudeRangeMeters: {x: 45, y: 240}
+  minAglMeters: 20
+  maxBankDegrees: 46
+  maxTurnRateDegPerSec: 28
+  trimPitchDegrees: 2.2
+  maxClimbPitchDegrees: 26
+  maxDivePitchDegrees: 62
+  diveAngleRangeDegrees: {x: 28, y: 52}
+  bankSmoothing: 5
+  pitchSmoothing: 6
+  multirotorDrag: 0
+  weaveAmplitudeMeters: 24
+  weaveFrequencyHz: 0.12
+  orbitRadiusMeters: 180
+  windSensitivity: 0.7
+  turbulencePositionMeters: 0.55
+  turbulenceRotationDegrees: 1.8
+  turbulenceFrequencyHz: 1.1
+  terrainLookaheadSeconds: 1.4
+  terrainFollowWeight: 0.7
+  propellerRpm: 4200

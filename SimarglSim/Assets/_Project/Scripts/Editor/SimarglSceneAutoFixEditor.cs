@@ -14,7 +14,7 @@ namespace Simargl.Editor
 {
     public static class SimarglSceneAutoFixEditor
     {
-        internal const string GeneratedFolder = "Assets/Generated/Simargl";
+        internal const string GeneratedFolder = "Assets/_Project/Materials/Environment/Generated";
         private const string GroundLayerPath = GeneratedFolder + "/SIMARGL_Ground.terrainlayer";
         private const string GrassLayerPath = GeneratedFolder + "/SIMARGL_Grass.terrainlayer";
         private const string SnowLayerPath = GeneratedFolder + "/SIMARGL_Snow.terrainlayer";
@@ -24,7 +24,7 @@ namespace Simargl.Editor
         private const string GrassTexturePath = GeneratedFolder + "/SIMARGL_GrassAlpha.asset";
         private const string GrassMeshPath = GeneratedFolder + "/SIMARGL_GrassMesh.asset";
         private const string GrassMaterialPath = GeneratedFolder + "/SIMARGL_Grass_HDRP.mat";
-        private const string GrassPrefabPath = GeneratedFolder + "/SIMARGL_GrassPrototype.prefab";
+        private const string GrassPrefabPath = "Assets/_Project/Prefabs/Environment/SIMARGL_GrassPrototype.prefab";
 
         private static readonly string[] MainTextureProperties =
         {
@@ -186,10 +186,11 @@ namespace Simargl.Editor
 
         internal static void EnsureGeneratedFolder()
         {
-            if (!AssetDatabase.IsValidFolder("Assets/Generated"))
-                AssetDatabase.CreateFolder("Assets", "Generated");
+            const string parent = "Assets/_Project/Materials/Environment";
+            if (!AssetDatabase.IsValidFolder(parent))
+                AssetDatabase.CreateFolder("Assets/_Project/Materials","Environment");
             if (!AssetDatabase.IsValidFolder(GeneratedFolder))
-                AssetDatabase.CreateFolder("Assets/Generated", "Simargl");
+                AssetDatabase.CreateFolder(parent,"Generated");
         }
 
         private static List<string> GetExistingTreeFolders()
@@ -609,7 +610,7 @@ namespace Simargl.Editor
                 SerializedProperty element = speciesProperty.GetArrayElementAtIndex(i);
                 SerializedProperty prefabProperty = element.FindPropertyRelative("prefab");
                 GameObject prefab = prefabProperty != null ? prefabProperty.objectReferenceValue as GameObject : null;
-                // Keep unresolved references and user-defined weights, including disabled entries.
+
                 if (prefab != null)
                     existing.Add(prefab);
             }
@@ -670,6 +671,7 @@ namespace Simargl.Editor
 
         private static void SetupTerrainLayers(ForestTerrainGenerator generator)
         {
+            if (!generator.CreateProceduralFallbacks || generator.AvailableBiomes().Count>0) return;
             Texture2D ground = FindProjectTexture(new[] { "ground", "soil", "dirt", "terrain" });
             Texture2D grass = FindProjectTexture(new[] { "grass", "meadow", "field" });
             Texture2D snow = FindProjectTexture(new[] { "snow", "ice" });
@@ -730,7 +732,7 @@ namespace Simargl.Editor
 
         private static TerrainLayer ConfigureTerrainLayer(TerrainLayer existing, string path, Texture2D texture)
         {
-            if (existing != null && AssetDatabase.GetAssetPath(existing) != path)
+            if (existing != null)
                 return existing;
             TerrainLayer layer = existing;
             if (layer == null)
@@ -920,7 +922,7 @@ namespace Simargl.Editor
                 int n = vertices.Count;
                 vertices.AddRange(new[] { -right, right, right + top, -right + top });
                 uv.AddRange(new[] { Vector2.zero, Vector2.right, Vector2.one, Vector2.up });
-                // HDRP renders both faces. Coincident reversed triangles cause overdraw.
+
                 triangles.AddRange(new[] { n, n+2, n+1, n, n+3, n+2 });
             }
             mesh.SetVertices(vertices);

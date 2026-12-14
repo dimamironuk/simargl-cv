@@ -1,0 +1,44 @@
+2026-12-12 11:07:09,183 INFO Сховище D:\Unity\SIMARGL\training\storage\inbox
+2026-12-12 11:07:09,417 ERROR Не вдалося завершити операцію
+Traceback (most recent call last):
+  File "D:\Unity\SIMARGL\training\media_tools\__main__.py", line 60, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Unity\SIMARGL\training\media_tools\__main__.py", line 44, in main
+    source = inside(root, args.name) if args.name else inbox
+             ~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Unity\SIMARGL\training\media_tools\storage.py", line 35, in inside
+    raise ValueError(name)
+ValueError: ../README.md
+2026-12-12 11:07:09,709 INFO D:\Unity\SIMARGL\training\reports\media\20261212T090709704425Z\index.html {"files": 0, "bytes": 0, "errors": 0, "duplicates": 0, "elapsed_s": 0.0015, "cpu_s": 0.0, "rss_bytes": 29396992, "peak_bytes": 29401088}
+2026-12-12 11:07:36,830 INFO Відновлено у D:\Unity\SIMARGL\training\storage\restored\20261212T090717724385Z
+2026-12-12 11:07:50,349 INFO D:\Unity\SIMARGL\training\reports\media\20261212T090737071090Z\index.html {"files": 802, "bytes": 432533425, "errors": 61, "duplicates": 452, "elapsed_s": 13.2678, "cpu_s": 10.3438, "rss_bytes": 32194560, "peak_bytes": 42590208}
+2026-12-12 11:08:07,669 ERROR Не вдалося завершити операцію
+Traceback (most recent call last):
+  File "D:\Unity\SIMARGL\training\media_tools\__main__.py", line 60, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Unity\SIMARGL\training\media_tools\__main__.py", line 50, in main
+    rows = list(scan(source, out, **config["preview"]))
+  File "D:\Unity\SIMARGL\training\media_tools\inspect_media.py", line 67, in scan
+    inspect(path, row, thumb, size)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Unity\SIMARGL\training\media_tools\inspect_media.py", line 42, in inspect
+    image = ImageOps.exif_transpose(source)
+  File "D:\Unity\SIMARGL\training\.media-env\Lib\site-packages\PIL\ImageOps.py", line 802, in exif_transpose
+    return image.copy()
+           ~~~~~~~~~~^^
+  File "D:\Unity\SIMARGL\training\.media-env\Lib\site-packages\PIL\Image.py", line 1363, in copy
+    return self._new(self.im.copy())
+                     ~~~~~~~~~~~~^^
+MemoryError
+2026-12-12 11:09:44,438 INFO D:\Unity\SIMARGL\training\reports\media\20261212T090925204889Z\index.html {"files": 1556, "bytes": 842244888, "empty_files": 122, "errors": 0, "duplicates": 1149, "elapsed_s": 19.2128, "cpu_s": 16.8594, "rss_bytes": 32403456, "peak_bytes": 39272448}
+2026-12-12 11:09:53,732 INFO D:\Unity\SIMARGL\training\reports\media\20261212T090944661518Z\index.html {"files": 802, "bytes": 432533425, "empty_files": 61, "errors": 0, "duplicates": 392, "elapsed_s": 9.0609, "cpu_s": 8.8438, "rss_bytes": 32235520, "peak_bytes": 38789120}
+2026-12-12 11:11:33,672 INFO Перевірено 2385 файлів
+2026-12-12 11:37:23,182 INFO Сховище D:\Unity\SIMARGL\training\storage\inbox
+2026-12-12 11:41:37,148 INFO Сховище D:\Unity\SIMARGL\training\storage\inbox
+2026-12-12 11:41:37,328 INFO D:\Unity\SIMARGL\training\reports\media\20261212T094137325988Z\index.html {"files": 0, "bytes": 0, "empty_files": 0, "errors": 0, "duplicates": 0, "elapsed_s": 0.0005, "cpu_s": 0.0156, "rss_bytes": 29487104, "peak_bytes": 29491200}
+2026-12-12 11:42:20,747 INFO D:\Unity\SIMARGL\training\reports\media\20261212T094220728096Z\index.html {"files": 2, "bytes": 24115, "empty_files": 0, "errors": 1, "duplicates": 0, "elapsed_s": 0.0174, "cpu_s": 0.0156, "rss_bytes": 30281728, "peak_bytes": 30285824}
+2026-12-12 11:42:37,202 INFO D:\Unity\SIMARGL\training\reports\media\20261212T094237171377Z\index.html {"files": 3, "bytes": 136434, "empty_files": 0, "errors": 0, "duplicates": 0, "elapsed_s": 0.0286, "cpu_s": 0.0312, "rss_bytes": 30736384, "peak_bytes": 33361920}
+2026-12-12 11:43:25,304 INFO D:\Unity\SIMARGL\training\reports\media\20261212T094325282404Z\index.html {"files": 3, "bytes": 136434, "empty_files": 0, "errors": 0, "duplicates": 0, "elapsed_s": 0.0198, "cpu_s": 0.0156, "rss_bytes": 30896128, "peak_bytes": 33370112}
+2026-12-12 12:01:43,425 INFO D:\Unity\SIMARGL\training\reports\media\20261212T100143404282Z\index.html {"files": 3, "bytes": 136434, "empty_files": 0, "errors": 0, "duplicates": 0, "elapsed_s": 0.0195, "cpu_s": 0.0312, "rss_bytes": 30683136, "peak_bytes": 33374208}

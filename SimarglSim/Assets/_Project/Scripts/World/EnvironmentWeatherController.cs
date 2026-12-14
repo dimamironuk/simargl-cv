@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
 
 namespace Simargl.World
 {
@@ -70,38 +71,82 @@ namespace Simargl.World
             public Color cloudTint;
         }
 
+        private GraphicsQualityProfile graphics;
+        private LandscapeLightSettings lighting;
+        private WeatherEffectsSettings effects;
+        private float desiredWetness,desiredSnow,snowAmount,meltSeconds,windAngle;
+        private Terrain weatherTerrain;
+
         public void Apply(Season season, WeatherPreset weather, Camera targetCamera, Transform droneRoot, ForestTerrainGenerator generator)
         {
-            CurrentSeason = season;
-            CurrentWeather = weather;
+
             weatherCamera = targetCamera != null ? targetCamera : weatherCamera;
             _droneRoot = droneRoot;
             _terrainGenerator = generator != null ? generator : FindObjectOfType<ForestTerrainGenerator>();
 
+            var biome = _terrainGenerator ? _terrainGenerator.ActiveBiome : null;
+            var atmosphere = biome ? biome.Atmosphere : null;
+            if (biome) season=biome.VisualSeason;
+            if (atmosphere != null) weather=atmosphere.Resolve(weather);
+            CurrentSeason=season;CurrentWeather=weather;
             EnsureVolume();
             EnsureSun();
             EnsureSkyComponents();
-            EnsureParticleSystems();
+            graphics=_terrainGenerator?_terrainGenerator.GraphicsProfile:GraphicsQualityProfile.Load(0);
+            lighting=biome?biome.Lighting:new LandscapeLightSettings();
+            effects=biome?biome.Effects:new WeatherEffectsSettings();
+            windAngle=atmosphere?.CloudDirection??35;
+            if(effects.Precipitation && (weather==WeatherPreset.LightRain || weather==WeatherPreset.HeavyStorm || weather==WeatherPreset.Snowfall))EnsureParticleSystems();
 
             WeatherSettings settings = BuildSettings(season, weather);
+            float snow = season == Season.Winter ? 1f : weather == WeatherPreset.Snowfall ? .32f : 0f;
+            if(atmosphere != null)
+            {
+                settings.windSpeed=Mathf.Max(0,atmosphere.WindStrength*Mathf.Max(1,settings.windSpeed/4));
+                settings.wetness=Mathf.Clamp01(Mathf.Max(atmosphere.Wetness,settings.wetness*atmosphere.WeatherWetnessInfluence));
+                snow=Mathf.Clamp01(Mathf.Max(atmosphere.SnowCoverage,weather==WeatherPreset.Snowfall ? .65f*atmosphere.WeatherSnowInfluence : 0));
+            }
             CurrentWindSpeed = settings.windSpeed;
-            CurrentWetness = settings.wetness;
+            settings.sunLux*=lighting.SunMultiplier;
+            settings.cloudDensity=Mathf.Clamp01(settings.cloudDensity*lighting.CloudDensity);
+            if(!effects.Precipitation)settings.rainRate=settings.snowRate=0;
+            if(biome && season==Season.Winter)snow=Mathf.Max(snow,biome.Seasonal.WinterSnow);
+            if(biome && !biome.Snow.Enabled){snow=0;settings.snowRate=0;}
+            desiredWetness=settings.wetness;
+            desiredSnow=snow;
+            meltSeconds=biome?biome.Snow.MeltSeconds:15;
+            var terrain=_terrainGenerator?_terrainGenerator.ActiveTerrain:null;
+            if(!terrain || weatherTerrain!=terrain)
+            {
+                weatherTerrain=terrain;
+                CurrentWetness=desiredWetness;
+                snowAmount=snow;
+            }
+            if(terrain && terrain.TryGetComponent<LandscapeSurface>(out var surface))surface.Apply(graphics);
+            if(terrain && terrain.TryGetComponent<LandscapeWater>(out var water))water.Weather(graphics,settings.windSpeed,windAngle,settings.rainRate>0);
+            Shader.SetGlobalVector("_LandscapeGust",new Vector4(effects.GustStrength,effects.GustFrequency,effects.Turbulence,biome?biome.Vegetation.Response:1));
+            Shader.SetGlobalFloat("_LandscapeVariation",biome?biome.Vegetation.ColorVariation:.15f);
+            Shader.SetGlobalVector("_LandscapeRain",new Vector4(effects.PuddleStrength,graphics.RippleDistance,settings.rainRate,0));
             cloudDensity = settings.cloudDensity;
 
             ConfigureSky(season, weather, settings);
             ConfigureFog(settings);
             ConfigureExposure(settings);
-            ConfigureClouds(settings);
+            ConfigureClouds(settings,atmosphere);
             ConfigureSun(season, weather, settings);
             ConfigureParticles(settings);
+            LandscapeLighting.Apply(_runtimeProfile,settings.sunLux,settings.fogDistance,settings.cloudDensity,graphics,biome,enableVolumetricFog);
+            Shader.SetGlobalFloat("_SIMARGL_Snow",snowAmount);
 
             if (_terrainGenerator != null)
-                _terrainGenerator.ApplyWeatherSurface(settings.wetness);
+                _terrainGenerator.ApplyWeatherSurface(settings.wetness,snow);
             ApplyDroneWetness(settings.wetness);
             RenderSettings.ambientIntensity = settings.ambient;
-            Shader.SetGlobalFloat("_SIMARGL_Wetness", settings.wetness);
+            Shader.SetGlobalFloat("_SIMARGL_Wetness", CurrentWetness);
             Shader.SetGlobalFloat("_SIMARGL_WindSpeed", settings.windSpeed);
-            Shader.SetGlobalVector("_SIMARGL_WindDirection", new Vector4(0.78f, 0f, 0.62f, settings.windSpeed));
+            float direction=(atmosphere != null ? atmosphere.CloudDirection : 35f)*Mathf.Deg2Rad;
+            Shader.SetGlobalVector("_SIMARGL_WindDirection", new Vector4(Mathf.Cos(direction),0,Mathf.Sin(direction),settings.windSpeed));
+            if(atmosphere != null) Shader.SetGlobalColor("_SIMARGL_Palette",atmosphere.VegetationTint);
         }
 
         public void ApplyCaptureTime(int phase, Camera camera, System.Random rng)
@@ -282,7 +327,7 @@ namespace Simargl.World
             {
                 SetEnumParameter(visualEnvironment, "skyType", "PhysicallyBased");
 
-                SetParameter(visualEnvironment, "cloudType", weather == WeatherPreset.ClearSunny || !enableVolumetricClouds ? 0 : 1);
+                SetParameter(visualEnvironment, "cloudType", 0);
                 SetEnumParameter(visualEnvironment, "fogType", enableVolumetricFog ? "Volumetric" : "Exponential");
             }
 
@@ -335,37 +380,38 @@ namespace Simargl.World
             SetParameter(exposure, "limitMax", 16f);
         }
 
-        private void ConfigureClouds(WeatherSettings settings)
+        private void ConfigureClouds(WeatherSettings settings,BiomeAtmosphereSettings atmosphere)
         {
-            VolumeComponent clouds = GetVolumeComponent("VolumetricClouds");
-            if (clouds == null)
-                return;
-
-            clouds.active = enableVolumetricClouds;
-            SetParameterRecursive(clouds, "enable", enableVolumetricClouds);
-            SetParameterRecursive(clouds, "enabled", enableVolumetricClouds);
-            SetParameterRecursive(clouds, "state", enableVolumetricClouds);
-            SetParameterRecursive(clouds, "localClouds", true);
-            SetEnumParameterRecursive(clouds, "cloudControl", "Simple");
-            SetEnumParameterRecursive(clouds, "cloudPreset", "Custom");
-            SetParameterRecursive(clouds, "densityMultiplier", Mathf.Lerp(0.1f, 1.8f, settings.cloudDensity));
-            SetParameterRecursive(clouds, "shapeFactor", settings.cloudShape);
-            SetParameterRecursive(clouds, "erosionFactor", settings.cloudErosion);
-            SetParameterRecursive(clouds, "bottomAltitude", settings.cloudBottomAltitude);
-            SetParameterRecursive(clouds, "altitudeRange", settings.cloudAltitudeRange);
-            SetParameterRecursive(clouds, "globalWindSpeed", settings.windSpeed * 3.6f * cloudWindMultiplier);
-            SetParameterRecursive(clouds, "orientation", 35f);
-            SetParameterRecursive(clouds, "cloudMapSpeedMultiplier", 1f);
-            SetParameterRecursive(clouds, "shapeSpeedMultiplier", 1f);
-            SetParameterRecursive(clouds, "erosionSpeedMultiplier", 1f);
-            SetParameterRecursive(clouds, "verticalShapeWindSpeed", 0f);
-            SetParameterRecursive(clouds, "verticalErosionWindSpeed", 0f);
-            SetParameterRecursive(clouds, "ambientLightProbeDimmer", 1f);
-            SetParameterRecursive(clouds, "sunLightDimmer", settings.cloudDensity > 0.8f ? 0.18f : 0.8f);
-            SetParameterRecursive(clouds, "scatteringTint", settings.cloudTint);
-            SetParameterRecursive(clouds, "temporalAccumulationFactor", 0.9f);
-            SetParameterRecursive(clouds, "numPrimarySteps", settings.cloudDensity > 0.8f ? 64 : 48);
-            SetParameterRecursive(clouds, "numLightSteps", settings.cloudDensity > 0.8f ? 8 : 6);
+            if(!(_runtimeProfile.TryGet<VolumetricClouds>(out var clouds)))return;
+            clouds.active=true;
+            clouds.enable.Override(enableVolumetricClouds && settings.cloudDensity>.01f);
+            clouds.localClouds.Override(false);
+            clouds.cloudControl.Override(VolumetricClouds.CloudControl.Simple);
+            clouds.cloudPreset=VolumetricClouds.CloudPresets.Custom;
+            SetEnumParameter(clouds,"m_CloudPreset","Custom");
+            clouds.densityMultiplier.Override(Mathf.Lerp(.16f,.44f,settings.cloudDensity));
+            clouds.shapeFactor.Override(Mathf.Lerp(.96f,.56f,Mathf.InverseLerp(.38f,1,settings.cloudDensity)));
+            clouds.erosionFactor.Override(Mathf.Lerp(.87f,.53f,settings.cloudDensity));
+            clouds.shapeScale.Override(5.85f);
+            clouds.erosionScale.Override(139f);
+            clouds.powderEffectIntensity.Override(.37f);
+            clouds.erosionOcclusion.Override(.31f);
+            clouds.multiScattering.Override(.57f);
+            clouds.bottomAltitude.Override(settings.cloudBottomAltitude);
+            clouds.altitudeRange.Override(settings.cloudAltitudeRange);
+            float speed=cloudWindMultiplier*(atmosphere!=null?atmosphere.CloudSpeed*settings.windSpeed/3:settings.windSpeed*3.6f);
+            clouds.globalWindSpeed.Override(new WindParameter.WindParamaterValue{mode=WindParameter.WindOverrideMode.Custom,customValue=speed});
+            clouds.orientation.Override(new WindParameter.WindParamaterValue{mode=WindParameter.WindOverrideMode.Custom,customValue=windAngle});
+            clouds.shapeSpeedMultiplier.Override(1);
+            clouds.erosionSpeedMultiplier.Override(.72f);
+            clouds.numPrimarySteps.Override(graphics.CloudSteps);
+            clouds.numLightSteps.Override(graphics.CloudSteps>=80?8:graphics.CloudSteps<40?3:5);
+            clouds.shadows.Override(graphics.CloudShadows && lighting.CloudShadow>0);
+            clouds.shadowResolution.Override(VolumetricClouds.CloudShadowResolution.Medium256);
+            clouds.shadowDistance.Override(1300);
+            clouds.shadowOpacity.Override(lighting.CloudShadow);
+            clouds.shadowPlaneHeightOffset.Override(weatherTerrain?weatherTerrain.terrainData.size.y*.25f:0);
+            clouds.temporalAccumulationFactor.Override(.89f);
         }
 
         private void ConfigureSun(Season season, WeatherPreset weather, WeatherSettings settings)
@@ -373,9 +419,10 @@ namespace Simargl.World
             if (directionalLight == null)
                 return;
 
-            float seasonalPitch = season == Season.Winter ? 22f : season == Season.Spring ? 39f : season == Season.Autumn ? 31f : 58f;
+            float seasonalPitch = season == Season.Winter ? 29f : season == Season.Spring ? 39f : season == Season.Autumn ? 39f : 58f;
             float pitch = weather == WeatherPreset.GoldenHourBacklight ? 7f : weather == WeatherPreset.HeavyStorm ? 34f : weather == WeatherPreset.DenseFog ? 27f : seasonalPitch;
             float yaw = 125f;
+            if(lighting.OverrideSun){pitch=lighting.ElevationAzimuth.x;yaw=lighting.ElevationAzimuth.y;}
             directionalLight.transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
             directionalLight.useColorTemperature = false;
             directionalLight.color = settings.sunColor;
@@ -387,8 +434,15 @@ namespace Simargl.World
             Component hdData = EnsureHdAdditionalLightData(directionalLight);
             if (hdData != null)
             {
+                if (hdData is UnityEngine.Rendering.HighDefinition.HDAdditionalLightData light)
+                {
+                    light.useContactShadow.useOverride = true;
+                    light.useContactShadow.@override = graphics.ContactShadows;
+                    light.SetShadowResolution(graphics.ShadowResolution);
+                }
                 SetEnumMember(hdData, "lightUnit", "Lux");
                 SetMember(hdData, "intensity", settings.sunLux);
+                SetMember(hdData, "shadowDimmer", directionalLight.shadowStrength);
                 SetMember(hdData, "volumetricDimmer", weather == WeatherPreset.DenseFog ? 1f : 0.65f);
                 SetMember(hdData, "affectVolumetric", true);
             }
@@ -449,7 +503,7 @@ namespace Simargl.World
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             main.startLifetime = rain ? 1.6f : 7.5f;
             main.startSpeed = 0f;
-            main.startSize = rain ? new ParticleSystem.MinMaxCurve(.012f,.023f) : new ParticleSystem.MinMaxCurve(.032f,.085f);
+            main.startSize = rain ? new ParticleSystem.MinMaxCurve(.018f,.032f) : new ParticleSystem.MinMaxCurve(.032f,.085f);
             main.startColor = rain ? new Color(0.68f, 0.78f, 0.9f, 0.55f) : new Color(0.92f, 0.96f, 1f, 0.82f);
             main.gravityModifier = rain ? 0.08f : 0.06f;
             main.maxParticles = rain ? 16000 : 6000;
@@ -461,13 +515,22 @@ namespace Simargl.World
             ParticleSystem.ShapeModule shape = particleSystem.shape;
             shape.enabled = true;
             shape.shapeType = ParticleSystemShapeType.Box;
-            shape.scale = rain ? new Vector3(55f, 6f, 55f) : new Vector3(55f, 10f, 55f);
+            shape.scale = rain ? new Vector3(33f, 5f, 33f) : new Vector3(55f, 10f, 55f);
             shape.position = Vector3.zero;
 
             ParticleSystemRenderer renderer = particleObject.GetComponent<ParticleSystemRenderer>();
             renderer.renderMode = rain ? ParticleSystemRenderMode.Stretch : ParticleSystemRenderMode.Billboard;
-            renderer.lengthScale = rain ? 2.2f : 1f;
-            renderer.velocityScale = rain ? .004f : 0f;
+            if (!rain)
+            {
+                var turbulence = particleSystem.noise;
+                turbulence.enabled = true;
+                turbulence.strength = .49f;
+                turbulence.frequency = .26f;
+                turbulence.scrollSpeed = .31f;
+                turbulence.quality = ParticleSystemNoiseQuality.Medium;
+            }
+            renderer.lengthScale = rain ? 2.8f : 1f;
+            renderer.velocityScale = rain ? .009f : 0f;
             renderer.maxParticleSize = rain ? .024f : .014f;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
@@ -480,6 +543,15 @@ namespace Simargl.World
         {
             var cached = rain ? _rainMaterial : _snowMaterial;
             if (cached) return cached;
+            var precipitation = Resources.Load<Shader>("Precipitation");
+            if (precipitation && precipitation.isSupported)
+            {
+                var lit = new Material(precipitation) { name=rain ? "Mist rain" : "Drifting snow" };
+                lit.SetFloat("_Snow",rain ? 0 : 1);
+                if (rain) _rainMaterial = lit;
+                else _snowMaterial = lit;
+                return lit;
+            }
             var shader = Shader.Find("HDRP/Unlit");
             if (!shader) return null;
             var material = new Material(shader) { name = rain ? "Fine rain" : "Soft snow" };
@@ -503,14 +575,31 @@ namespace Simargl.World
             return material;
         }
 
-        private static void SetFallVelocity(ParticleSystem system, float wind, float speed)
+        private void SetFallVelocity(ParticleSystem system, float wind, float speed)
         {
             var velocity = system.velocityOverLifetime;
             velocity.enabled = true;
             velocity.space = ParticleSystemSimulationSpace.World;
-            velocity.x = wind * 0.15f;
+            velocity.x = wind * .4f*Mathf.Cos(windAngle*Mathf.Deg2Rad);
             velocity.y = -speed;
-            velocity.z = 0f;
+            velocity.z = wind * .4f*Mathf.Sin(windAngle*Mathf.Deg2Rad);
+        }
+
+        private void LateUpdate()
+        {
+            if(effects!=null && (desiredWetness!=CurrentWetness || desiredSnow!=snowAmount))
+            {
+                float seconds=desiredWetness>CurrentWetness?effects.WetSeconds:effects.DrySeconds;
+                CurrentWetness=Mathf.MoveTowards(CurrentWetness,desiredWetness,Time.deltaTime/Mathf.Max(.1f,seconds));
+                snowAmount=Mathf.MoveTowards(snowAmount,desiredSnow,Time.deltaTime/Mathf.Max(.1f,meltSeconds));
+                Shader.SetGlobalFloat("_SIMARGL_Wetness",CurrentWetness);
+                Shader.SetGlobalFloat("_SIMARGL_Snow",snowAmount);
+            }
+            if (!weatherCamera) return;
+            if (rainParticles && rainParticles.isPlaying)
+                rainParticles.transform.SetPositionAndRotation(weatherCamera.transform.position+Vector3.up*13,Quaternion.identity);
+            if (snowParticles && snowParticles.isPlaying)
+                snowParticles.transform.SetPositionAndRotation(weatherCamera.transform.position+Vector3.up*10,Quaternion.identity);
         }
 
         private void ConfigureParticles(WeatherSettings settings)
@@ -590,8 +679,8 @@ namespace Simargl.World
             s.wetness = season == Season.Spring ? 0.18f : 0.05f;
             s.exposure = 0f;
             s.ambient = 1f;
-            s.sunColor = season == Season.Winter ? new Color(0.82f, 0.88f, 1f) : Color.white;
-            s.fogColor = season == Season.Winter ? new Color(0.68f, 0.75f, 0.84f) : new Color(0.72f, 0.79f, 0.88f);
+            s.sunColor = season == Season.Winter ? new Color(.99f,.98f,.96f) : new Color(1,.975f,.93f);
+            s.fogColor = season == Season.Winter ? new Color(.78f,.81f,.85f) : new Color(0.72f, 0.79f, 0.88f);
             s.cloudTint = Color.white;
 
             switch (weather)
@@ -631,8 +720,8 @@ namespace Simargl.World
                     s.cloudDensity = 0.82f;
                     s.cloudShape = .94f;
                     s.cloudErosion = 0.3f;
-                    s.fogDistance = 490f;
-                    s.rainRate = 2350f;
+                    s.fogDistance = 1170f;
+                    s.rainRate = 4350f;
                     s.windSpeed = 8f;
                     s.sunLux = 24000f;
                     s.wetness = 0.66f;
@@ -645,12 +734,12 @@ namespace Simargl.World
                     s.cloudDensity = 1f;
                     s.cloudShape = 1f;
                     s.cloudErosion = 0.12f;
-                    s.fogDistance = 380f;
-                    s.rainRate = 4200f;
+                    s.fogDistance = 640f;
+                    s.rainRate = 7800f;
                     s.windSpeed = 24f;
                     s.sunLux = 10500f;
                     s.wetness = 1f;
-                    s.sunColor = new Color(0.48f, 0.54f, 0.66f);
+                    s.sunColor = new Color(.69f,.74f,.79f);
                     s.cloudTint = new Color(0.28f, 0.33f, 0.42f);
                     s.fogColor = new Color(0.38f, 0.43f, 0.52f);
                     s.exposure = -1f;
@@ -706,7 +795,7 @@ namespace Simargl.World
             if (season == Season.Winter)
             {
                 s.fogDistance = Mathf.Min(2400f,s.fogDistance);
-                s.sunColor = Color.Lerp(s.sunColor,new Color(.78f,.86f,1),.55f);
+                s.sunColor=Color.Lerp(s.sunColor,new Color(.97f,.975f,.99f),.32f);
             }
             return s;
         }
@@ -818,93 +907,6 @@ namespace Simargl.World
                 return;
             SetOverrideState(parameter);
             valueProperty.SetValue(parameter, enumValue, null);
-        }
-
-        private static void SetParameterRecursive(object root, string name, object value)
-        {
-            SetParameterRecursiveInternal(root, name, value, 0, new HashSet<object>());
-        }
-
-        private static void SetParameterRecursiveInternal(object root, string name, object value, int depth, HashSet<object> visited)
-        {
-            if (root == null || depth > 4 || visited.Contains(root))
-                return;
-            visited.Add(root);
-            Type type = root.GetType();
-            FieldInfo targetField = FindField(type, name);
-            if (targetField != null)
-            {
-                object parameter = targetField.GetValue(root);
-                SetParameterObject(parameter, value);
-            }
-
-            FieldInfo[] fields = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            for (int i = 0; i < fields.Length; i++)
-            {
-                FieldInfo field = fields[i];
-                if (field.IsStatic || field.FieldType.IsPrimitive || field.FieldType.IsEnum || field.FieldType == typeof(string) || field.FieldType == typeof(decimal))
-                    continue;
-                object child = null;
-                try
-                {
-                    child = field.GetValue(root);
-                }
-                catch
-                {
-                }
-                if (child == null || child is UnityEngine.Object || child is VolumeParameter || child is Type || child is Delegate)
-                    continue;
-                if (child is System.Collections.IEnumerable && !(child is string))
-                    continue;
-                SetParameterRecursiveInternal(child, name, value, depth + 1, visited);
-            }
-        }
-
-        private static void SetEnumParameterRecursive(object root, string name, string preferredValue)
-        {
-            if (root == null)
-                return;
-            FieldInfo field = FindField(root.GetType(), name);
-            if (field != null)
-            {
-                object parameter = field.GetValue(root);
-                if (parameter != null)
-                {
-                    PropertyInfo valueProperty = parameter.GetType().GetProperty("value", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                    if (valueProperty != null && valueProperty.CanWrite && valueProperty.PropertyType.IsEnum)
-                    {
-                        object enumValue = FindEnumValue(valueProperty.PropertyType, preferredValue);
-                        if (enumValue != null)
-                        {
-                            SetOverrideState(parameter);
-                            valueProperty.SetValue(parameter, enumValue, null);
-                        }
-                    }
-                }
-            }
-        }
-
-        private static void SetParameterObject(object parameter, object value)
-        {
-            if (parameter == null)
-                return;
-            Type type = parameter.GetType();
-            SetOverrideState(parameter);
-            PropertyInfo property = type.GetProperty("value", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            if (property != null && property.CanWrite)
-            {
-                object converted = ConvertValue(value, property.PropertyType);
-                if (converted != null || !property.PropertyType.IsValueType)
-                    property.SetValue(parameter, converted, null);
-                return;
-            }
-            FieldInfo field = type.GetField("value", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            if (field != null)
-            {
-                object converted = ConvertValue(value, field.FieldType);
-                if (converted != null || !field.FieldType.IsValueType)
-                    field.SetValue(parameter, converted);
-            }
         }
 
         private static void SetOverrideState(object parameter)
@@ -1057,7 +1059,7 @@ namespace Simargl.World
             foreach (var material in new[] { _rainMaterial, _snowMaterial })
             {
                 if (!material) continue;
-                var mask = material.GetTexture("_UnlitColorMap");
+                var mask = material.HasProperty("_UnlitColorMap") ? material.GetTexture("_UnlitColorMap") : null;
                 if (Application.isPlaying) { Destroy(mask); Destroy(material); }
                 else { DestroyImmediate(mask); DestroyImmediate(material); }
             }

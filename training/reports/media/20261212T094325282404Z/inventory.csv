@@ -1,0 +1,4 @@
+﻿bytes,elapsed_ms,height,metadata_type,mode,path,preview,sha256,width
+24069,11.834,200,,RGB,example.jpg,preview-0.jpg,1d17a9ff3537859abe2c008603d29d90cf43191ae77aa386167cc65e53ba03d9,350
+46,0.351,,dict,,example.json,,06e674659e9cd59ee87acd755a7ca2ec72d1a156bc31b1955ae477c1c7699832,
+112319,7.078,512,,RGBA,icons.png,preview-1.jpg,a87b965a701de3dc31d7401e542b1fc946587f912c51d7a26e46ade9f098bd1a,512

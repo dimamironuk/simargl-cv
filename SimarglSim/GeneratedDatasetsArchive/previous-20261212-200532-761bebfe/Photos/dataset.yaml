@@ -1,0 +1,6 @@
+path: 'D:/Unity/SIMARGL/SimarglSim/GeneratedDatasets/Photos'
+train: train.txt
+val: val.txt
+names:
+  0: 'model_01'
+  1: 'model_02'

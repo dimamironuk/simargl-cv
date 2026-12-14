@@ -1,4 +1,4 @@
-# Unity
+# === Unity ===
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -6,10 +6,8 @@
 [Bb]uilds/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
-MemoryCaptures/
-Recordings/
-.vs/
-.idea/
+[Mm]emoryCaptures/
+[Rr]ecordings/
 *.csproj
 *.unityproj
 *.sln
@@ -31,31 +29,39 @@ sysinfo.txt
 *.apk
 *.aab
 *.unitypackage
+*.app
+crashlytics-build.properties
 
-# Python / YOLO
-venv/
-.venv/
-__pycache__/
-*.pyc
-runs/
-datasets/
-*.pt
+# === IDE / OS ===
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Local storage and machine-specific state
-/training/archive/
-/training/pip-cache/
-/training/pip-temp/
-/training/venv_backup/
-/training/prepared_datasets/
-/training/practice_videos/*
-!/training/practice_videos/*.txt
-/training/last_training.json
-/training/storage/
-/training/reports/
-/training/.media-env/
-
-# Generated datasets
+# === SIMARGL: артефакти рев'ю, датасети та результати ===
+ArtReview/
 GeneratedDatasets/
-GeneratedDatasetsArchive/
-.utmp/
-*.slnx
+runs/
+
+# === Python / ML (training) ===
+training/venv/
+training/venv_backup/
+training/.media-env/
+training/pip-cache/
+training/pip-temp/
+training/.ultralytics/
+training/.matplotlib/
+training/.torch/
+__pycache__/
+*.py[cod]
+training/datasets/
+training/prepared_datasets/
+training/runs/
+training/archive/
+training/storage/
+training/.last_practice_video
+training/practice_videos/*.mp4
+training/practice_videos/*.avi
+training/practice_videos/*.mov
+training/practice_videos/*.mkv
+*.onnx

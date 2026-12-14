@@ -61,6 +61,7 @@ namespace Simargl.Editor
         }
 
         private static bool InFolder(UnityEngine.Object asset) =>
+            AssetDatabase.GetAssetPath(asset) == "Assets/_Project/Prefabs/Environment/SIMARGL_GrassPrototype.prefab" ||
             AssetDatabase.GetAssetPath(asset).StartsWith(Folder + "/", StringComparison.OrdinalIgnoreCase);
 
         private static Texture2D Cutout(Texture2D source, bool bloom)
@@ -92,7 +93,7 @@ namespace Simargl.Editor
             }
             else
             {
-                // Read the project's leaf without changing import settings on the source.
+
                 var old = RenderTexture.active;
                 var rt = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32);
                 var read = new Texture2D(size, size, TextureFormat.RGBA32, false);

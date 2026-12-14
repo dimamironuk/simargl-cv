@@ -1,0 +1,322 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5609401661e4b85b54760fb838fa4e8, type: 3}
+  m_Name: Biome_Steppe
+  m_EditorClassIdentifier: 
+  Understory: {fileID: 11400000, guid: 287977fe63c3cd14f86ce808d0115459, type: 2}
+  Composition:
+    GrassCover: 0.81
+    InteriorVisibility: 0
+    Moss: {fileID: 0}
+    MossNormals: {fileID: 0}
+    ForestCoverage: 0.19
+    PatchMetres: 190
+    Density: 1
+    CrownSpacing: 0.38
+    Treeline: 1
+    UnderstoryReduction: 0.7
+    ClearingRadiusOverride: 0
+    RidgeAmplitude: 0
+    ReliefMetres: 41
+    Fields: 0
+    ParcelMetres: {x: 165, y: 90}
+    FieldRotation: 18
+    FurrowSpacing: 0.74
+    CropColors: []
+  Seasonal:
+    WinterSnow: 0.9
+    AutumnLeafFall: 0.33
+    WinterGrass: 0.12
+    SummerGrass: {r: 0.81, g: 0.68, b: 0.38, a: 1}
+    AutumnGrass: {r: 0.68, g: 0.53, b: 0.26, a: 1}
+    WinterGrassColor: {r: 0.55, g: 0.46, b: 0.32, a: 1}
+  Surface:
+    HeightTransition: 0.37
+    MacroVariation: 0.48
+    MicroStrength: 0.32
+    MacroStart: 32
+    TriplanarSlope: 48
+    Relief: 0.028
+  Vegetation:
+    Enabled: 1
+    Clustering: 0.91
+    ColorVariation: 0.16
+    DetailMultiplier: 1
+    Response: 1
+    DistanceScale: 1
+  Water:
+    Profile: {fileID: 0}
+    Center: {x: 0.5, y: 0.5}
+    Extent: {x: 90, y: 65}
+    LocalHeight: 20
+    Rotation: 0
+    CarveDepth: 0
+    Frozen: 0
+  Snow:
+    Profile: {fileID: 0}
+    Enabled: 1
+    MinUp: 0.24
+    Smoothness: 0.34
+    MeltSeconds: 15
+    Freshness: 0.83
+  Lighting:
+    SunMultiplier: 1
+    Ambient: 1.23
+    ExposureOffset: 0
+    Visibility: 1
+    CloudShadow: 0.36
+    CloudDensity: 0.67
+    OverrideSun: 1
+    ElevationAzimuth: {x: 19, y: 108}
+  Effects:
+    GustStrength: 0.42
+    GustFrequency: 0.68
+    Turbulence: 0.48
+    DrySeconds: 24
+    WetSeconds: 5
+    PuddleStrength: 0.85
+    Precipitation: 1
+  Horizon:
+    Shape: 4
+    DistanceProfile:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Height: 52
+    Canopy: 0
+    Range: 2400
+    Frequency: 1
+    Color: {r: 0.67, g: 0.56, b: 0.3, a: 1}
+  DisplayName: "\u0421\u0442\u0435\u043F"
+  SelectionWeight: 1
+  VisualSeason: 1
+  TerrainShape:
+    HeightMultiplier: 0.71
+    NoiseScale: 2.7
+    Octaves: 5
+    Persistence: 0.43
+    Lacunarity: 2
+    HeightRemapCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.06
+        inSlope: 0
+        outSlope: 0.79
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0.85
+        inSlope: 0.79
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ClearingCount: 0
+    ClearingRadius: 45
+  TerrainLayers:
+  - Layer: {fileID: 8574412962073106934, guid: 3397079b2ac51e54ca0bd55a549a11b8, type: 2}
+    Tint: {r: 1.77, g: 1.73, b: 1.22, a: 1}
+    Enabled: 1
+    HeightRange: {x: 0, y: 1}
+    SlopeRange: {x: 0, y: 90}
+    NoiseScale: 11
+    BlendStrength: 1.7
+    TileSize: {x: 4.4, y: 4.4}
+    SurfaceWetness: 0
+    WoodlandAffinity: 0
+    AutumnLitter: 0
+    SnowLayer: 0
+    PuddleLayer: 0
+  - Layer: {fileID: 8574412962073106934, guid: 3397079b2ac51e54ca0bd55a549a11b8, type: 2}
+    Tint: {r: 1.37, g: 1.4, b: 0.86, a: 1}
+    Enabled: 1
+    HeightRange: {x: 0, y: 1}
+    SlopeRange: {x: 0, y: 90}
+    NoiseScale: 14
+    BlendStrength: 1
+    TileSize: {x: 3.1, y: 3.1}
+    SurfaceWetness: 0
+    WoodlandAffinity: 0
+    AutumnLitter: 0
+    SnowLayer: 0
+    PuddleLayer: 0
+  - Layer: {fileID: 8574412962073106934, guid: 7a8db56437438d64f87f745de7dc62f4, type: 2}
+    Tint: {r: 1.25, g: 1.1, b: 0.73, a: 1}
+    Enabled: 1
+    HeightRange: {x: 0, y: 1}
+    SlopeRange: {x: 0, y: 90}
+    NoiseScale: 17
+    BlendStrength: 0.25
+    TileSize: {x: 4.5, y: 4.5}
+    SurfaceWetness: 0
+    WoodlandAffinity: 0
+    AutumnLitter: 0
+    SnowLayer: 0
+    PuddleLayer: 0
+  Props:
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 4, y: 9}
+      CrownWidth: 0.81
+      JuvenileChance: 0.22
+      AutumnLoss: 0.55
+      SummerTint: {r: 0.89, g: 0.92, b: 0.82, a: 1}
+      AutumnTint: {r: 1.7658001, g: 0.5103, b: 0.1944, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 71c4c072159247e45b5a91baf0e278ef, type: 2}
+      - {fileID: 2100000, guid: a5bdaa20f1d41094aa86630321c7384d, type: 2}
+      - {fileID: 2100000, guid: 07c9bfa7233164a498480ede67099aeb, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: d4a62dd2e0ea9404891349a2f9a80b8d, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 1991462268964490261, guid: ca41ad7dff05aeb4bb3b104e4a55d7f4,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.00046666665
+    ScaleRange: {x: 0.7090376, y: 1.5953345}
+    MaxSlopeAngle: 40
+    MinSpacing: 5
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 4, y: 9}
+      CrownWidth: 0.81
+      JuvenileChance: 0.22
+      AutumnLoss: 0.66
+      SummerTint: {r: 0.89, g: 0.92, b: 0.82, a: 1}
+      AutumnTint: {r: 1.8711667, g: 0.54075, b: 0.206, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 71c4c072159247e45b5a91baf0e278ef, type: 2}
+      - {fileID: 2100000, guid: a5bdaa20f1d41094aa86630321c7384d, type: 2}
+      - {fileID: 2100000, guid: 07c9bfa7233164a498480ede67099aeb, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: d4a62dd2e0ea9404891349a2f9a80b8d, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 1991462268964490261, guid: 10802329ab9ffcc45929153cba6c8023,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.00046666665
+    ScaleRange: {x: 0.7938271, y: 1.7861111}
+    MaxSlopeAngle: 40
+    MinSpacing: 5
+    BillboardDistance: 160
+    CastShadows: 1
+  - Plant:
+      Kind: 1
+      Spring: {fileID: 0}
+      Autumn: {fileID: 0}
+      Winter: {fileID: 0}
+      HeightMetres: {x: 4, y: 9}
+      CrownWidth: 0.81
+      JuvenileChance: 0.22
+      AutumnLoss: 0.77
+      SummerTint: {r: 0.89, g: 0.92, b: 0.82, a: 1}
+      AutumnTint: {r: 1.9765334, g: 0.5712, b: 0.2176, a: 1}
+      Foliage:
+      - {fileID: 2100000, guid: 71c4c072159247e45b5a91baf0e278ef, type: 2}
+      - {fileID: 2100000, guid: a5bdaa20f1d41094aa86630321c7384d, type: 2}
+      - {fileID: 2100000, guid: 07c9bfa7233164a498480ede67099aeb, type: 2}
+      Wood:
+      - {fileID: 2100000, guid: d4a62dd2e0ea9404891349a2f9a80b8d, type: 2}
+      BarkNormal: {fileID: 0}
+    LocalAbundance: 1
+    Prefab: {fileID: 1991462268964490261, guid: b423a64eb27d13b4980a849f3cbfabd4,
+      type: 3}
+    Enabled: 1
+    SpawnWeight: 1
+    DensityPer100m2: 0.00046666665
+    ScaleRange: {x: 0.68219256, y: 1.5349332}
+    MaxSlopeAngle: 40
+    MinSpacing: 5
+    BillboardDistance: 160
+    CastShadows: 1
+  Details:
+  - Kind: 6
+    Habitat: 0
+    BotanicalPrefab: {fileID: 940818932769675896, guid: 2c3eeb6f3f65c7c4bbd008984e07de6a,
+      type: 3}
+    HeightMetres: {x: 0.49, y: 0.93}
+    Abundance: 1
+    Prefab: {fileID: 940818932769675896, guid: 2c3eeb6f3f65c7c4bbd008984e07de6a, type: 3}
+    Enabled: 1
+    DetailDensity: 22
+    DetailDistance: 37
+    HealthyColor: {r: 0.45, g: 0.65, b: 0.28, a: 1}
+    DryColor: {r: 0.65, g: 0.55, b: 0.32, a: 1}
+    MaxSlopeAngle: 35
+    ScaleRange: {x: 0.6, y: 1.2}
+  - Kind: 8
+    Habitat: 0
+    BotanicalPrefab: {fileID: 7342844514183051187, guid: f369f7a22f692b34089822713d8d32be,
+      type: 3}
+    HeightMetres: {x: 0.24, y: 0.48}
+    Abundance: 1
+    Prefab: {fileID: 7342844514183051187, guid: f369f7a22f692b34089822713d8d32be,
+      type: 3}
+    Enabled: 1
+    DetailDensity: 12
+    DetailDistance: 37
+    HealthyColor: {r: 0.45, g: 0.65, b: 0.28, a: 1}
+    DryColor: {r: 0.65, g: 0.55, b: 0.32, a: 1}
+    MaxSlopeAngle: 35
+    ScaleRange: {x: 0.6, y: 1.2}
+  Atmosphere:
+    AllowedWeather: 00000000010000000200000003000000040000000600000007000000
+    CloudSpeed: 17
+    CloudDirection: 35
+    WindStrength: 6.4
+    Wetness: 0
+    SnowCoverage: 0
+    WeatherWetnessInfluence: 1
+    WeatherSnowInfluence: 1
+    VegetationTint: {r: 1, g: 1, b: 1, a: 1}
+    GenerateHorizon: 1

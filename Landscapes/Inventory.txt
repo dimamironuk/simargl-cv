@@ -1,0 +1,562 @@
+﻿.\Assets\AddressableAssetsData\AssetGroups\Schemas\Built In Data_PlayerDataGroupSchema.asset
+.\Assets\AddressableAssetsData\AssetGroups\Schemas\Default Local Group_BundledAssetGroupSchema.asset
+.\Assets\AddressableAssetsData\AssetGroups\Schemas\Default Local Group_ContentUpdateGroupSchema.asset
+.\Assets\AddressableAssetsData\AssetGroups\Built In Data.asset
+.\Assets\AddressableAssetsData\AssetGroups\Default Local Group.asset
+.\Assets\AddressableAssetsData\AssetGroupTemplates\Packed Assets.asset
+.\Assets\AddressableAssetsData\DataBuilders\BuildScriptFastMode.asset
+.\Assets\AddressableAssetsData\DataBuilders\BuildScriptPackedMode.asset
+.\Assets\AddressableAssetsData\DataBuilders\BuildScriptPackedPlayMode.asset
+.\Assets\AddressableAssetsData\DataBuilders\BuildScriptVirtualMode.asset
+.\Assets\AddressableAssetsData\AddressableAssetSettings.asset
+.\Assets\AddressableAssetsData\DefaultObject.asset
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Materials\BarkPoplar001_ALP.mat
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Materials\BranchesPoplar001_ALP.mat
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Materials\Poplar001_Billboard_ALP.mat
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Materials\SkyPoplar.mat
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Meshes\PoplarTree001.fbx
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\BranchesPoplar001.tga
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\BranchesPoplar001_AO.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\BranchesPoplar001_N.tga
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\BranchesPoplar001_S.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\BrownGround.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\DarkBrownGround.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\GreenGround.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\GreyGround.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\PoplarTree001_Billboard.tga
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\Poplar_Bark001.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\Poplar_Bark001_AO.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\Poplar_Bark001_N.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Models\Textures\Poplar_Bark001_S.png
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\PostProfile\Library.asset
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\ALP Billboard Cross Wind.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\ALP Cutout Translucency Wind.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\ALP Surface Detail Wind.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\ALP Surface Detail.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\ALP Water Gestner Waves.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\Billboard.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\Shaders\Billboard_Instanced.shader
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\TerrainLayers\Brown.terrainlayer
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\TerrainLayers\DarkBrown.terrainlayer
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\TerrainLayers\Green.terrainlayer
+.\Assets\Plugins\ALP_Assets\Poplar Tree FREE\TerrainLayers\Grey.terrainlayer
+.\Assets\Plugins\Demigiant\DOTween\Editor\Imgs\DOTweenIcon.png
+.\Assets\Plugins\Demigiant\DOTween\Editor\Imgs\DOTweenMiniIcon.png
+.\Assets\Plugins\Demigiant\DOTween\Editor\Imgs\Footer.png
+.\Assets\Plugins\Demigiant\DOTween\Editor\Imgs\Footer_dark.png
+.\Assets\Plugins\Demigiant\DOTween\Editor\Imgs\Header.jpg
+.\Assets\Plugins\Realistic Tree\Shader\HDRP\Bark_HDRP.shadergraph
+.\Assets\Plugins\Realistic Tree\Shader\HDRP\Leaves_HDRP.shadergraph
+.\Assets\Plugins\Realistic Tree\Shader\URP\Bark_URP.shadergraph
+.\Assets\Plugins\Realistic Tree\Shader\URP\Leaves_URP.shadergraph
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Bark\Ash_Bark.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Bark\Bark_Willow.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Bark\Birch.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Bark\Chestnut.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Bark\Spruce.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Ash_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Ash_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Birch1_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Birch_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Birch_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Chestnut_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Chestnut_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Weeping_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Falling Leaves\Weeping_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Ash\Ash_Leaves_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Ash\Ash_Leaves_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Birch\Birch_Leaves_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Birch\Birch_Leaves_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Birch\Birch_Leaves_3.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Chestnut\Chestnut_Big_Leaves.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Chestnut\Chestnut_Flower.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Chestnut\Chestnut_Small_Leaves.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Spruce\Spruce_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Spruce\Spruce_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Weeping Willow\Weeping_Willow.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\HDRP\Leaves\Weeping Willow\Weeping_Willow_Small.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Bark\Ash_Bark.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Bark\Bark_Willow.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Bark\Birch.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Bark\Chestnut.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Bark\Spruce.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Standard\Ash_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Standard\Birch_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Standard\Chestnut_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Standard\Weeping_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\URP\Ash_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\URP\Birch_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\URP\Chestnut_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\URP\Weeping_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Ash_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Birch1_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Birch_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Chestnut_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Falling Leaves\Weeping_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Ash\Ash_Leaves_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Ash\Ash_Leaves_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Birch\Birch_Leaves_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Birch\Birch_Leaves_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Birch\Birch_Leaves_3.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Chestnut\Chestnut_Big_Leaves.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Chestnut\Chestnut_Flower.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Chestnut\Chestnut_Small_Leaves.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Spruce\Spruce_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Spruce\Spruce_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Weeping Willow\Weeping_Willow.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\Standard\Leaves\Weeping Willow\Weeping_Willow_Small.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Bark\Ash_Bark.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Bark\Bark_Willow.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Bark\Birch.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Bark\Chestnut.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Bark\Moss.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Bark\Spruce.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Ash_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Ash_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Birch1_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Birch_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Birch_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Chestnut_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Chestnut_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Weeping_Single.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Falling Leaves\Weeping_Single.png
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Ash\Ash_Leaves_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Ash\Ash_Leaves_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Birch\Birch_Leaves_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Birch\Birch_Leaves_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Birch\Birch_Leaves_3.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Chestnut\Chestnut_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Chestnut\Chestnut_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Chestnut\Chestnut_3.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Spruce\Spruce_1.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Spruce\Spruce_2.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Weeping Willow\Weeping_Willow.mat
+.\Assets\Plugins\Realistic Tree\Source\Materials\URP\Leaves\Weeping Willow\Weeping_Willow_Small.mat
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_4.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_5.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_6.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_7.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\Ash_8.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Ash\TheGreatAshTree.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_10.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_4.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_5.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_6.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_7.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_8.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_9.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_Group_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_Group_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Birch\Birch_Group_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_4.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_5.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_6.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_7.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Chestnut\Chestnut_8.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_10.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_4.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_5.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_6.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_7.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_8.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_9.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_Group_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_Group_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Spruce\Spruce_Group_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_1.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_2.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_3.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_4.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_5.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_6.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_7.fbx
+.\Assets\Plugins\Realistic Tree\Source\Models\Weeping Willow\Willow_8.fbx
+.\Assets\Plugins\Realistic Tree\Source\Textures\Ash\Ash_Bark.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Ash\Ash_Bark_Normal.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Ash\Leaf_1.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Ash\Leaf_2.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Birch\Birch_Bark.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Birch\Birch_Bark_Normal.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Birch\Leaf_1.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Birch\Leaf_2.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Birch\Leaf_3.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Chestnut\Chestnut_Bark.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Chestnut\Chestnut_Normal.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Moss\Moss_Normal.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Spruce\Leaf_1.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Spruce\Leaf_2.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Spruce\Spruce_Bark.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Spruce\Spruce_Normal.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Weeping Willow\Leaf_1.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Weeping Willow\Leaf_2.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Weeping Willow\Willow_Bark.png
+.\Assets\Plugins\Realistic Tree\Source\Textures\Weeping Willow\Willow_Normal.png
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactory\Bar.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactory\Camera.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactory\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactory\FooSubContainer.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactory\TestTexture.png
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactoryFive\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactoryFive\FooSubContainer.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactoryOne\Bar.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactoryOne\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestBindFactoryOne\FooSubContainer.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestGameObjectFactoryOne\Cube.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestGameObjectFactoryZero\Cube.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestPrefabFactory\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Factories\Resources\TestPrefabFactory\Foo2.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Installers\Resources\TestMonoInstallers\BarInstaller.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Installers\Resources\TestMonoInstallers\FooInstaller.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Installers\Resources\TestMonoInstallers\QuxInstaller.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Installers\Resources\TestScriptableObjectInstallers\BarInstaller.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Installers\Resources\TestScriptableObjectInstallers\FooInstaller.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Installers\Resources\TestScriptableObjectInstallers\QuxInstaller.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Misc\TestAnimationStateBehaviourInject\Resources\TestAnimationStateBehaviourInject\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Misc\TestZenAutoInjecter\Resources\TestZenAutoInjecter\Bar.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Misc\TestZenAutoInjecter\Resources\TestZenAutoInjecter\GorpContext.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Misc\TestZenAutoInjecter\Resources\TestZenAutoInjecter\QuxProject.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Misc\TestZenAutoInjecter\Resources\TestZenAutoInjecter\QuxScene.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Misc\TestZenAutoInjecter\Resources\TestZenAutoInjecter\QuxSearch.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestBindGameObject\Cube.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestDiContainerMethods\Camera.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestDiContainerMethods\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestDiContainerMethods\Foo2.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestDiContainerMethods\Gorp.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestDiContainerMethods\Gorp2.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromComponentInHierarchyGameObjectContext\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromNewScriptableObjectResource\Bob.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromNewScriptableObjectResource\Foo.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefab\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefab\Foo2.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefab\Gorp.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefab\GorpAndQux.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefab\JimAndBob.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefab\Norf.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabInstaller\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabResource\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabResource\Foo2.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabResource\Gorp.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabResource\GorpAndQux.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabResource\JimAndBob.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromPrefabResource\Norf.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromResource\TestTexture.png
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromResource\TestTexture2.png
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromSubContainerPrefab\CircFoo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromSubContainerPrefab\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromSubContainerPrefab\Foo2.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestFromSubContainerPrefabResource\FooSubContainer.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestInstantiateCallback\Empty.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\Resources\TestInstantiateCallback\Foo.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\SceneContractTests\AutoLoader\Resources\ZenjectDefaultSceneContractConfig.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\SceneContractTests\Decorators\Resources\ZenjectDefaultSceneContractConfig.asset
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\SceneTests\TestDestructionOrder\RenameThisResources\ProjectContext.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\IntegrationTests\SceneTests\TestSceneContextEvents\Tests\Resources\SceneTestFixtureSettings\TestSceneContextEvents.asset
+.\Assets\Plugins\Zenject\OptionalExtras\MemoryPoolMonitor\Editor\Resources\Installers\MpmSettingsInstaller.asset
+.\Assets\Plugins\Zenject\OptionalExtras\MemoryPoolMonitor\Editor\TriangleDown.png
+.\Assets\Plugins\Zenject\OptionalExtras\MemoryPoolMonitor\Editor\TriangleUp.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Materials\CampFire_Smoke.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Materials\FireA.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Materials\Glow.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Materials\OilSmoke.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Rocks\meshes\Materials\No Name.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Rocks\meshes\Materials\rock_01Mat.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Rocks\meshes\rock_01.fbx
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Rocks\textures\diffuse.tga
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Rocks\textures\normal.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Shaders\AddSmooth_Layer.shader
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Shaders\Add_Layer.shader
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Shaders\Particle Alpha Blend_IgnoreFog.shader
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Materials\1K_Body-TXTR.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Materials\Space_Shooter_Material.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Space_Shooter.fbm\1K_Body-NM.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Space_Shooter.fbm\1K_Body-TXTR.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Space_Shooter.fbm\1K_Spec.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Textures\1K_Body-NM.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Textures\1K_Body-TXTR.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Textures\1K_Spec.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\SpaceShip\Space_Shooter.fbx
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\CampfireLeft.psd
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\Campfireright.psd
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\Candle.psd
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\fire.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\fire2.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\Glow.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\SmokeB.psd
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Imported\Textures\Spark.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Materials\stars.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Materials\target.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Meshes\Materials\Material.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Meshes\Materials\shipdoor.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Meshes\ship.fbx
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Meshes\shipfractured.fbx
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\Background\Materials\Free_Shmup_Sprites_Starfield 1.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\Background\Materials\Free_Shmup_Sprites_Starfield.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\Background\Free_Shmup_Sprites_Starfield.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\asteroid.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\ship.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\stars.jpg
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Media\Textures\target.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Prefabs\Asteroid.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Prefabs\Explosion.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Prefabs\Fire.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Prefabs\Ship.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Prefabs\ShipBroken.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame1 (Beginner)\Resources\Installers\GameSettingsInstaller.asset
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Materials\Background.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Materials\BulletEnemy.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Materials\BulletPlayer.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Materials\Enemy1.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Materials\Flame01.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Materials\Player.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Models\Materials\Material.mat
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Models\ship.fbx
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Prefabs\Bullet.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Prefabs\Enemy.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Prefabs\Explosion.prefab
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Textures\Flame.psd
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Media\Textures\Free_Shmup_Sprites_Starfield.png
+.\Assets\Plugins\Zenject\OptionalExtras\SampleGame2 (Advanced)\Resources\SpaceFighter\GameSettings.asset
+.\Assets\TextMesh Pro\Resources\Fonts & Materials\LiberationSans SDF - Drop Shadow.mat
+.\Assets\TextMesh Pro\Resources\Fonts & Materials\LiberationSans SDF - Fallback.asset
+.\Assets\TextMesh Pro\Resources\Fonts & Materials\LiberationSans SDF - Outline.mat
+.\Assets\TextMesh Pro\Resources\Fonts & Materials\LiberationSans SDF.asset
+.\Assets\TextMesh Pro\Resources\Sprite Assets\EmojiOne.asset
+.\Assets\TextMesh Pro\Resources\Style Sheets\Default Style Sheet.asset
+.\Assets\TextMesh Pro\Resources\TMP Settings.asset
+.\Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader
+.\Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader
+.\Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader
+.\Assets\TextMesh Pro\Shaders\TMP_SDF.shader
+.\Assets\TextMesh Pro\Shaders\TMP_Sprite.shader
+.\Assets\TextMesh Pro\Sprites\EmojiOne.png
+.\Assets\TutorialInfo\Icons\URP.png
+.\Assets\_Project\Art\Materials\Dron\M_AirborneModel1.mat
+.\Assets\_Project\Art\Materials\Dron\M_AirborneModel2.mat
+.\Assets\_Project\Art\Materials\TerrainLayers\Litter.terrainlayer
+.\Assets\_Project\Art\Materials\TerrainLayers\Loam.terrainlayer
+.\Assets\_Project\Art\Materials\TerrainLayers\Meadow.terrainlayer
+.\Assets\_Project\Art\Materials\TerrainLayers\Powder.terrainlayer
+.\Assets\_Project\Art\Materials\Tree\M_Background_Tree_Atlas.005.mat
+.\Assets\_Project\Art\Materials\M_Sky.mat
+.\Assets\_Project\Art\Models\Airbrone\AirborneModel1.fbx
+.\Assets\_Project\Art\Models\Airbrone\AirborneModel2.fbx
+.\Assets\_Project\Art\Shaders\DroneLit.shader
+.\Assets\_Project\Configs\Biomes\Resources\SIMARGL\BiomeDefaults.asset
+.\Assets\_Project\Configs\Biomes\Biome_AutumnForest.asset
+.\Assets\_Project\Configs\Biomes\Biome_SummerForest.asset
+.\Assets\_Project\Configs\Biomes\Biome_WinterForest.asset
+.\Assets\_Project\Configs\Graphics\Resources\SIMARGL\Quality\Balanced.asset
+.\Assets\_Project\Configs\Graphics\Resources\SIMARGL\Quality\Performance.asset
+.\Assets\_Project\Configs\Graphics\Resources\SIMARGL\Quality\Reference.asset
+.\Assets\_Project\Configs\Graphics\Resources\SIMARGL\Quality\Ultra.asset
+.\Assets\_Project\Configs\Graphics\Surfaces\SIMARGL_DryLeaves_dry_decay_leaves.mat
+.\Assets\_Project\Configs\Graphics\Surfaces\SIMARGL_ForestGround_forest_ground_06.mat
+.\Assets\_Project\Configs\Graphics\Surfaces\SIMARGL_Grass_sparse_grass.mat
+.\Assets\_Project\Configs\Graphics\Surfaces\SIMARGL_SnowFloor_snow_floor.mat
+.\Assets\_Project\Configs\Graphics\Surfaces\SIMARGL_SnowFresh_snow_02.mat
+.\Assets\_Project\Configs\Graphics\Water\Coast.asset
+.\Assets\_Project\Configs\Graphics\Water\Ice.mat
+.\Assets\_Project\Configs\Graphics\Water\Lake.asset
+.\Assets\_Project\Configs\Graphics\Water\Marsh.asset
+.\Assets\_Project\Configs\Graphics\Water\Pond.asset
+.\Assets\_Project\Configs\Graphics\Water\Puddle.asset
+.\Assets\_Project\Configs\Graphics\Water\River.asset
+.\Assets\_Project\Configs\HDRP\DefaultLookDevProfile.asset
+.\Assets\_Project\Configs\HDRP\DefaultSettingsVolumeProfile.asset
+.\Assets\_Project\Configs\HDRP\HDRenderPipelineAsset.asset
+.\Assets\_Project\Configs\HDRP\HDRenderPipelineGlobalSettings.asset
+.\Assets\_Project\Configs\HDRP\SIMARGL_EnvironmentProfile.asset
+.\Assets\_Project\Configs\SeasonalLandscape.asset
+.\Assets\_Project\Configs\SpawnableCatalog.asset
+.\Assets\_Project\Fonts\Inter_18pt-Bold SDF.asset
+.\Assets\_Project\Fonts\Inter_18pt-Medium SDF.asset
+.\Assets\_Project\Fonts\Inter_18pt-Regular SDF.asset
+.\Assets\_Project\Fonts\Inter_18pt-SemiBold SDF.asset
+.\Assets\_Project\Fonts\JetBrainsMono-Medium SDF.asset
+.\Assets\_Project\Fonts\JetBrainsMono-Regular SDF.asset
+.\Assets\_Project\Materials\Environment\Generated\ChestnutBloom.asset
+.\Assets\_Project\Materials\Environment\Generated\ChestnutLeaf.asset
+.\Assets\_Project\Materials\Environment\Generated\SIMARGL_GrassAlpha.asset
+.\Assets\_Project\Materials\Environment\Generated\SIMARGL_GrassMesh.asset
+.\Assets\_Project\Materials\Environment\Generated\SIMARGL_Grass_HDRP.mat
+.\Assets\_Project\Materials\Environment\Fescue.asset
+.\Assets\_Project\Materials\Environment\Fescue.mat
+.\Assets\_Project\Materials\Environment\LitterAlbedo.asset
+.\Assets\_Project\Materials\Environment\LitterMask.asset
+.\Assets\_Project\Materials\Environment\LitterNormal.asset
+.\Assets\_Project\Materials\Environment\LoamAlbedo.asset
+.\Assets\_Project\Materials\Environment\LoamMask.asset
+.\Assets\_Project\Materials\Environment\LoamNormal.asset
+.\Assets\_Project\Materials\Environment\MeadowAlbedo.asset
+.\Assets\_Project\Materials\Environment\MeadowMask.asset
+.\Assets\_Project\Materials\Environment\MeadowNormal.asset
+.\Assets\_Project\Materials\Environment\PowderAlbedo.asset
+.\Assets\_Project\Materials\Environment\PowderMask.asset
+.\Assets\_Project\Materials\Environment\PowderNormal.asset
+.\Assets\_Project\Materials\Environment\Ridges.mat
+.\Assets\_Project\Materials\Environment\Rye.asset
+.\Assets\_Project\Materials\Environment\Rye.mat
+.\Assets\_Project\Materials\Environment\Sedge.asset
+.\Assets\_Project\Materials\Environment\Sedge.mat
+.\Assets\_Project\Materials\Environment\SimarglGrassMat.mat
+.\Assets\_Project\Materials\Environment\SimarglGrassMesh.asset
+.\Assets\_Project\Materials\Models\Capsule.mat
+.\Assets\_Project\Materials\Models\Cube.mat
+.\Assets\_Project\Materials\Models\Sphere.mat
+.\Assets\_Project\Materials\TerrainLayers\dry_decay_leaves_cf93c70f0d6755811389d8810c43cb4f_Packed.png
+.\Assets\_Project\Materials\TerrainLayers\forest_ground_06_799195d9d171fdcef79c2e559f223304_Packed.png
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_DryLeaves_dry_decay_leaves.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_ForestGround_forest_ground_06.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_Grass_sparse_grass.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_Grass_sparse_grass_mask_2k.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_SnowFloor_snow_floor.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_SnowFresh_snow_02.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\SIMARGL_SnowFresh_snow_02_translucent_2k.terrainlayer
+.\Assets\_Project\Materials\TerrainLayers\snow_02_220cd97193931ec8f4018d86aa3f66cf_Packed.png
+.\Assets\_Project\Materials\TerrainLayers\snow_floor_a502c7a551f9258808b7c9d83b914563_Packed.png
+.\Assets\_Project\Materials\TerrainLayers\sparse_grass_14976cfc74fa9b0ad535a422374f9822_Packed.png
+.\Assets\_Project\Prefabs\AirborneModel\AirborneModel1.prefab
+.\Assets\_Project\Prefabs\AirborneModel\AirborneModel2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 1.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 10.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 3.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 4.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 5.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 6.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 7.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 8.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch 9.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch Group 1.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch Group 2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Birch\Birch Group 3.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 1.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 3.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 4.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 5.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 6.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 7.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Chestnut\Chestnut 8.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\NewTree\Background_Tree_Atlas.005.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 1.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 10.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 3.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 4.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 5.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 6.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 7.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 8.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce 9.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce Group 1.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce Group 2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Spruce\Spruce Group 3.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 1.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 2.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 3.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 4.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 5.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 6.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 7.prefab
+.\Assets\_Project\Prefabs\Environment\Trees\Weeping Willow\Weeping_Willow 8.prefab
+.\Assets\_Project\Prefabs\Environment\Fescue.prefab
+.\Assets\_Project\Prefabs\Environment\Rye.prefab
+.\Assets\_Project\Prefabs\Environment\Sedge.prefab
+.\Assets\_Project\Prefabs\Environment\SimarglGrassTuft.prefab
+.\Assets\_Project\Prefabs\Environment\SIMARGL_GrassPrototype.prefab
+.\Assets\_Project\Prefabs\Models\Capsule.prefab
+.\Assets\_Project\Prefabs\Models\Cube.prefab
+.\Assets\_Project\Prefabs\Models\Sphere.prefab
+.\Assets\_Project\Resources\UI\Aircraft.png
+.\Assets\_Project\Resources\UI\Analytics.png
+.\Assets\_Project\Resources\UI\Button.png
+.\Assets\_Project\Resources\UI\Camera.png
+.\Assets\_Project\Resources\UI\Check.png
+.\Assets\_Project\Resources\UI\Chevron.png
+.\Assets\_Project\Resources\UI\Clock.png
+.\Assets\_Project\Resources\UI\Emblem.png
+.\Assets\_Project\Resources\UI\Exit.png
+.\Assets\_Project\Resources\UI\Folder.png
+.\Assets\_Project\Resources\UI\Frame.png
+.\Assets\_Project\Resources\UI\Hangar.png
+.\Assets\_Project\Resources\UI\Layers.png
+.\Assets\_Project\Resources\UI\Location.png
+.\Assets\_Project\Resources\UI\Model.png
+.\Assets\_Project\Resources\UI\Online.png
+.\Assets\_Project\Resources\UI\Panel.png
+.\Assets\_Project\Resources\UI\Play.png
+.\Assets\_Project\Resources\UI\Settings.png
+.\Assets\_Project\Resources\UI\Solid.png
+.\Assets\_Project\Resources\UI\Terrain.png
+.\Assets\_Project\Resources\UI\Training.png
+.\Assets\_Project\Resources\UI\Trash.png
+.\Assets\_Project\Resources\UI\Video.png
+.\Assets\_Project\Resources\UI\Viewfinder.png
+.\Assets\_Project\Resources\DOTweenSettings.asset
+.\Assets\_Project\Settings\IdLabelConfig.asset
+.\Assets\_Project\Shaders\Resources\LandscapeTerrain.shader
+.\Assets\_Project\Shaders\Resources\ShapeStudio.shader
+.\Assets\_Project\Shaders\Resources\SnowCanopy.shader
+.\Assets\_Project\Shaders\Resources\TreePortrait.shader
+.\Assets\_Project\Shaders\Resources\Vegetation.shader
+.\Assets\_Project\Shaders\LandscapePass.hlsl
+.\Assets\_Project\Shaders\LandscapeSurface.hlsl
+.\Assets\_Project\Shaders\Vegetation.hlsl
+.\Assets\_Project\Shaders\WeatherSurface.hlsl
+.\Assets\_Project\Textures\Drone\Geranium2\Geranium2_BaseColor.png
+.\Assets\_Project\Textures\Drone\Geranium2\Geranium2_Normal.png
+.\Assets\_Project\Textures\Drone\Kalibr\kalibr_01_kalibr_Diffuse.png
+.\Assets\_Project\Textures\Drone\Kalibr\kalibr_01_kalibr_Normal.png
+.\Assets\_Project\Textures\Terrain\Layer\DryLeaves\dry_decay_leaves_diff_2k.jpg
+.\Assets\_Project\Textures\Terrain\Layer\DryLeaves\dry_decay_leaves_disp_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\DryLeaves\dry_decay_leaves_maskmap.png
+.\Assets\_Project\Textures\Terrain\Layer\DryLeaves\dry_decay_leaves_nor_gl_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\DryLeaves\dry_decay_leaves_rough_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\ForestGround\forest_ground_06_diff_2k.jpg
+.\Assets\_Project\Textures\Terrain\Layer\ForestGround\forest_ground_06_disp_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\ForestGround\forest_ground_06_maskmap.png
+.\Assets\_Project\Textures\Terrain\Layer\ForestGround\forest_ground_06_nor_gl_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\ForestGround\forest_ground_06_rough_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_diff_2k.jpg
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_disp_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_maskmap.png
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_mask_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_mask_2k_maskmap.png
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_nor_gl_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\Grass\sparse_grass_rough_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\SnowFloor\snow_floor_diff_2k.jpg
+.\Assets\_Project\Textures\Terrain\Layer\SnowFloor\snow_floor_disp_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\SnowFloor\snow_floor_maskmap.png
+.\Assets\_Project\Textures\Terrain\Layer\SnowFloor\snow_floor_nor_gl_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\SnowFloor\snow_floor_rough_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_diff_2k.jpg
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_disp_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_maskmap.png
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_nor_gl_2k.exr
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_rough_2k.jpg
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_translucent_2k.png
+.\Assets\_Project\Textures\Terrain\Layer\SnowFresh\snow_02_translucent_2k_maskmap.png
+.\Assets\_Project\VFX\Resources\Precipitation.shader
+.\Assets\Readme.asset
+.\Assets\UniversalRenderPipelineGlobalSettings.asset

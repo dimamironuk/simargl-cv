@@ -1,0 +1,340 @@
+HDRenderPipelineAsset Water True SSR True SSS True Clouds True SRP Batcher True
+Quality High Fidelity Streaming True
+Assets/_Project/Configs/HDRP/DefaultLookDevProfile.asset Tonemapping, HDShadowSettings, AmbientOcclusion, Bloom
+Assets/_Project/Configs/HDRP/DefaultSettingsVolumeProfile.asset HDShadowSettings, ContactShadows, AmbientOcclusion, Tonemapping, Bloom, Exposure, VisualEnvironment, HDRISky, MotionBlur, WaterRendering, DiffusionProfileList
+Assets/_Project/Configs/HDRP/SIMARGL_EnvironmentProfile.asset PhysicallyBasedSky, VolumetricClouds, Fog, VisualEnvironment
+Assets/_Project/Configs/Biomes/Biome_AutumnForest.asset layers 4 props 42 details 4
+Assets/_Project/Configs/Biomes/Biome_SummerForest.asset layers 4 props 42 details 4
+Assets/_Project/Configs/Biomes/Biome_WinterForest.asset layers 3 props 42 details 4
+Assets/_Project/Art/Materials/TerrainLayers/Litter.terrainlayer LitterMask
+Assets/_Project/Art/Materials/TerrainLayers/Loam.terrainlayer LoamMask
+Assets/_Project/Art/Materials/TerrainLayers/Meadow.terrainlayer MeadowMask
+Assets/_Project/Art/Materials/TerrainLayers/Powder.terrainlayer PowderMask
+Assets/_Project/Materials/TerrainLayers/SIMARGL_DryLeaves_dry_decay_leaves.terrainlayer dry_decay_leaves_cf93c70f0d6755811389d8810c43cb4f_Packed
+Assets/_Project/Materials/TerrainLayers/SIMARGL_ForestGround_forest_ground_06.terrainlayer forest_ground_06_799195d9d171fdcef79c2e559f223304_Packed
+Assets/_Project/Materials/TerrainLayers/SIMARGL_Grass_sparse_grass.terrainlayer sparse_grass_14976cfc74fa9b0ad535a422374f9822_Packed
+Assets/_Project/Materials/TerrainLayers/SIMARGL_Grass_sparse_grass_mask_2k.terrainlayer sparse_grass_mask_2k_maskmap
+Incomplete layer Assets/_Project/Materials/TerrainLayers/SIMARGL_Grass_sparse_grass_mask_2k.terrainlayer
+Review texture import sparse_grass_mask_2k
+Review texture import sparse_grass_mask_2k_maskmap
+Assets/_Project/Materials/TerrainLayers/SIMARGL_SnowFloor_snow_floor.terrainlayer snow_floor_a502c7a551f9258808b7c9d83b914563_Packed
+Assets/_Project/Materials/TerrainLayers/SIMARGL_SnowFresh_snow_02.terrainlayer snow_02_220cd97193931ec8f4018d86aa3f66cf_Packed
+Assets/_Project/Materials/TerrainLayers/SIMARGL_SnowFresh_snow_02_translucent_2k.terrainlayer snow_02_translucent_2k_maskmap
+Incomplete layer Assets/_Project/Materials/TerrainLayers/SIMARGL_SnowFresh_snow_02_translucent_2k.terrainlayer
+Review texture import snow_02_translucent_2k
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/Brown.terrainlayer No mask
+Incomplete layer Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/Brown.terrainlayer
+Review texture import BrownGround
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/DarkBrown.terrainlayer No mask
+Incomplete layer Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/DarkBrown.terrainlayer
+Review texture import DarkBrownGround
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/Green.terrainlayer No mask
+Incomplete layer Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/Green.terrainlayer
+Review texture import GreenGround
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/Grey.terrainlayer No mask
+Incomplete layer Assets/Plugins/ALP_Assets/Poplar Tree FREE/TerrainLayers/Grey.terrainlayer
+Review texture import GreyGround
+Assets/_Project/Prefabs/AirborneModel/AirborneModel1.prefab LODGroups 0 MeshRenderers 2
+Assets/_Project/Prefabs/AirborneModel/AirborneModel2.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/Fescue.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/Rye.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/Sedge.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/SIMARGL_GrassPrototype.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/SimarglGrassTuft.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 1.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 10.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 2.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 3.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 4.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 5.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 6.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 7.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 8.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch 9.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch Group 1.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch Group 2.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Birch/Birch Group 3.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 1.prefab LODGroups 1 MeshRenderers 16
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 2.prefab LODGroups 1 MeshRenderers 16
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 3.prefab LODGroups 1 MeshRenderers 16
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 4.prefab LODGroups 1 MeshRenderers 16
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 5.prefab LODGroups 1 MeshRenderers 20
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 6.prefab LODGroups 1 MeshRenderers 20
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 7.prefab LODGroups 1 MeshRenderers 20
+Assets/_Project/Prefabs/Environment/Trees/Chestnut/Chestnut 8.prefab LODGroups 1 MeshRenderers 20
+Assets/_Project/Prefabs/Environment/Trees/NewTree/Background_Tree_Atlas.005.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 1.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 10.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 2.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 3.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 4.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 5.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 6.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 7.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 8.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce 9.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce Group 1.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce Group 2.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Spruce/Spruce Group 3.prefab LODGroups 1 MeshRenderers 12
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 1.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 2.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 3.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 4.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 5.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 6.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 7.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Environment/Trees/Weeping Willow/Weeping_Willow 8.prefab LODGroups 1 MeshRenderers 8
+Assets/_Project/Prefabs/Models/Capsule.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Models/Cube.prefab LODGroups 0 MeshRenderers 1
+Assets/_Project/Prefabs/Models/Sphere.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/IntegrationTests/Factories/Resources/TestGameObjectFactoryOne/Cube.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/IntegrationTests/Factories/Resources/TestGameObjectFactoryZero/Cube.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/IntegrationTests/Misc/TestAnimationStateBehaviourInject/Resources/TestAnimationStateBehaviourInject/Foo.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/IntegrationTests/Resources/TestBindGameObject/Cube.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Prefabs/Asteroid.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Prefabs/Ship.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Prefabs/ShipBroken.prefab LODGroups 0 MeshRenderers 5
+Review LOD cost Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Prefabs/ShipBroken.prefab
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Prefabs/Bullet.prefab LODGroups 0 MeshRenderers 1
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Prefabs/Enemy.prefab LODGroups 0 MeshRenderers 1
+Missing reference Assets/_Project/Art/Materials/Dron/M_AirborneModel1.mat m_SavedProperties.m_TexEnvs.Array.data[18].second.m_Texture
+Assets/_Project/Art/Materials/Dron/M_AirborneModel1.mat HDRP/Lit
+Missing reference Assets/_Project/Art/Materials/Dron/M_AirborneModel2.mat m_SavedProperties.m_TexEnvs.Array.data[18].second.m_Texture
+Assets/_Project/Art/Materials/Dron/M_AirborneModel2.mat HDRP/Lit
+Assets/_Project/Art/Materials/M_Sky.mat HDRP/Lit
+Missing reference Assets/_Project/Art/Materials/Tree/M_Background_Tree_Atlas.005.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/_Project/Art/Materials/Tree/M_Background_Tree_Atlas.005.mat HDRP/Lit
+Assets/_Project/Configs/Graphics/Surfaces/SIMARGL_DryLeaves_dry_decay_leaves.mat HDRP/Lit
+Assets/_Project/Configs/Graphics/Surfaces/SIMARGL_ForestGround_forest_ground_06.mat HDRP/Lit
+Assets/_Project/Configs/Graphics/Surfaces/SIMARGL_Grass_sparse_grass.mat HDRP/Lit
+Assets/_Project/Configs/Graphics/Surfaces/SIMARGL_SnowFloor_snow_floor.mat HDRP/Lit
+Assets/_Project/Configs/Graphics/Surfaces/SIMARGL_SnowFresh_snow_02.mat HDRP/Lit
+Assets/_Project/Configs/Graphics/Water/Ice.mat HDRP/Lit
+Assets/_Project/Materials/Environment/Fescue.mat SIMARGL/Vegetation
+Assets/_Project/Materials/Environment/Generated/SIMARGL_Grass_HDRP.mat HDRP/Lit
+Assets/_Project/Materials/Environment/Ridges.mat HDRP/Lit
+Assets/_Project/Materials/Environment/Rye.mat SIMARGL/Vegetation
+Assets/_Project/Materials/Environment/Sedge.mat SIMARGL/Vegetation
+Missing reference Assets/_Project/Materials/Environment/SimarglGrassMat.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Missing reference Assets/_Project/Materials/Environment/SimarglGrassMat.mat m_SavedProperties.m_TexEnvs.Array.data[10].second.m_Texture
+Assets/_Project/Materials/Environment/SimarglGrassMat.mat HDRP/Lit
+Assets/_Project/Materials/Models/Capsule.mat HDRP/Lit
+Assets/_Project/Materials/Models/Cube.mat HDRP/Lit
+Assets/_Project/Materials/Models/Sphere.mat HDRP/Lit
+Missing reference Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/BarkPoplar001_ALP.mat m_SavedProperties.m_TexEnvs.Array.data[14].second.m_Texture
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/BarkPoplar001_ALP.mat HDRP/Lit
+Missing reference Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/BranchesPoplar001_ALP.mat m_SavedProperties.m_TexEnvs.Array.data[13].second.m_Texture
+Missing reference Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/BranchesPoplar001_ALP.mat m_SavedProperties.m_TexEnvs.Array.data[31].second.m_Texture
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/BranchesPoplar001_ALP.mat HDRP/Lit
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/Poplar001_Billboard_ALP.mat HDRP/Lit
+Assets/Plugins/ALP_Assets/Poplar Tree FREE/Models/Materials/SkyPoplar.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Bark/Ash_Bark.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Bark/Bark_Willow.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Bark/Birch.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Bark/Chestnut.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Bark/Spruce.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Ash_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Birch_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Chestnut_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Weeping_Single.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Ash/Ash_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Ash/Ash_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Ash/Ash_Leaves_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Ash/Ash_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Ash/Ash_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Ash/Ash_Leaves_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_3.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_3.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Birch/Birch_Leaves_3.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Big_Leaves.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Flower.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Chestnut/Chestnut_Small_Leaves.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Spruce/Spruce_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Spruce/Spruce_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Spruce/Spruce_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Spruce/Spruce_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Spruce/Spruce_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Spruce/Spruce_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Weeping Willow/Weeping_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Weeping Willow/Weeping_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Weeping Willow/Weeping_Willow.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Weeping Willow/Weeping_Willow_Small.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Weeping Willow/Weeping_Willow_Small.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Leaves/Weeping Willow/Weeping_Willow_Small.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Ash_Bark.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Ash_Bark.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Bark_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Bark_Willow.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Birch.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Birch.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Birch.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Chestnut.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Chestnut.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Chestnut.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Spruce.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Bark/Spruce.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Standard/Ash_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Standard/Birch_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Standard/Chestnut_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Standard/Weeping_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/URP/Ash_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/URP/Birch_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/URP/Chestnut_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/URP/Weeping_Single.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Ash/Ash_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Ash/Ash_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Ash/Ash_Leaves_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Ash/Ash_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Ash/Ash_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Ash/Ash_Leaves_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_3.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_3.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Birch/Birch_Leaves_3.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Big_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[5].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Big_Leaves.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Flower.mat m_SavedProperties.m_TexEnvs.Array.data[5].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Flower.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Small_Leaves.mat m_SavedProperties.m_TexEnvs.Array.data[5].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Chestnut/Chestnut_Small_Leaves.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Spruce/Spruce_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Spruce/Spruce_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Spruce/Spruce_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Spruce/Spruce_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Spruce/Spruce_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Spruce/Spruce_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Weeping Willow/Weeping_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Weeping Willow/Weeping_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Weeping Willow/Weeping_Willow.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Weeping Willow/Weeping_Willow_Small.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Weeping Willow/Weeping_Willow_Small.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/Standard/Leaves/Weeping Willow/Weeping_Willow_Small.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Ash_Bark.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Ash_Bark.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Bark_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Bark_Willow.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Birch.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Birch.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Birch.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Chestnut.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Chestnut.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Spruce.mat m_SavedProperties.m_TexEnvs.Array.data[1].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Bark/Spruce.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Ash_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Birch_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Chestnut_Single.mat HDRP/Lit
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Weeping_Single.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Ash/Ash_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Ash/Ash_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Ash/Ash_Leaves_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Ash/Ash_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Ash/Ash_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Ash/Ash_Leaves_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_3.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_3.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Birch/Birch_Leaves_3.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_1.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_1.mat m_SavedProperties.m_TexEnvs.Array.data[4].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_2.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_2.mat m_SavedProperties.m_TexEnvs.Array.data[4].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_3.mat m_SavedProperties.m_TexEnvs.Array.data[0].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_3.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_3.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_3.mat m_SavedProperties.m_TexEnvs.Array.data[4].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Chestnut/Chestnut_3.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Spruce/Spruce_1.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Spruce/Spruce_1.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Spruce/Spruce_1.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Spruce/Spruce_2.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Spruce/Spruce_2.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Spruce/Spruce_2.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Weeping Willow/Weeping_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Weeping Willow/Weeping_Willow.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Weeping Willow/Weeping_Willow.mat HDRP/Lit
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Weeping Willow/Weeping_Willow_Small.mat m_SavedProperties.m_TexEnvs.Array.data[2].second.m_Texture
+Missing reference Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Weeping Willow/Weeping_Willow_Small.mat m_SavedProperties.m_TexEnvs.Array.data[3].second.m_Texture
+Assets/Plugins/Realistic Tree/Source/Materials/URP/Leaves/Weeping Willow/Weeping_Willow_Small.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Materials/CampFire_Smoke.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Materials/FireA.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Materials/Glow.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Materials/OilSmoke.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Rocks/meshes/Materials/No Name.mat HDRP/Lit
+Missing reference Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Rocks/meshes/Materials/rock_01Mat.mat m_SavedProperties.m_TexEnvs.Array.data[15].second.m_Texture
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/Rocks/meshes/Materials/rock_01Mat.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Materials/1K_Body-TXTR.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Materials/Space_Shooter_Material.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Materials/stars.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Materials/target.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Meshes/Materials/Material.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Meshes/Materials/shipdoor.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Textures/Background/Materials/Free_Shmup_Sprites_Starfield 1.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Textures/Background/Materials/Free_Shmup_Sprites_Starfield.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Materials/Background.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Materials/BulletEnemy.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Materials/BulletPlayer.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Materials/Enemy1.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Materials/Flame01.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Materials/Player.mat HDRP/Lit
+Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Models/Materials/Material.mat HDRP/Lit
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat TextMeshPro/Mobile/Distance Field
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat TextMeshPro/Mobile/Distance Field
+Assets/_Project/Art/Shaders/DroneLit.shader Warning Simargl/DroneLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+
+Duplicate Assets/_Project/Textures/Terrain/Layer/SnowFresh/snow_02_translucent_2k_maskmap.png = Assets/_Project/Textures/Terrain/Layer/Grass/sparse_grass_mask_2k_maskmap.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Ash_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Ash_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Birch_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Birch_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Birch1_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Birch1_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Chestnut_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Chestnut_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/Standard/Falling Leaves/Weeping_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Weeping_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Ash_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Ash_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Birch_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Birch_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Birch1_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Birch1_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Chestnut_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Chestnut_Single.png
+Duplicate Assets/Plugins/Realistic Tree/Source/Materials/URP/Falling Leaves/Weeping_Single.png = Assets/Plugins/Realistic Tree/Source/Materials/HDRP/Falling Leaves/Weeping_Single.png
+Duplicate Assets/Plugins/Zenject/OptionalExtras/IntegrationTests/Resources/TestFromResource/TestTexture.png = Assets/Plugins/Zenject/OptionalExtras/IntegrationTests/Factories/Resources/TestBindFactory/TestTexture.png
+Duplicate Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Textures/1K_Body-NM.jpg = Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Space_Shooter.fbm/1K_Body-NM.jpg
+Duplicate Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Textures/1K_Body-TXTR.jpg = Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Space_Shooter.fbm/1K_Body-TXTR.jpg
+Duplicate Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Textures/1K_Spec.jpg = Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Imported/SpaceShip/Space_Shooter.fbm/1K_Spec.jpg
+Duplicate Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Textures/Free_Shmup_Sprites_Starfield.png = Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Textures/Background/Free_Shmup_Sprites_Starfield.png
+Duplicate Assets/Plugins/Zenject/OptionalExtras/SampleGame2 (Advanced)/Media/Models/ship.fbx = Assets/Plugins/Zenject/OptionalExtras/SampleGame1 (Beginner)/Media/Meshes/ship.fbx

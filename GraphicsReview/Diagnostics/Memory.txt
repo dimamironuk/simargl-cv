@@ -1,0 +1,21 @@
+0 1086 427 161
+1 1087 427 161
+Canopy and local relief 513x513 None 1
+SplatAlpha 0 512x512 None 1
+ 4x4 HideAndDontSave 1
+2 1088 427 161
+Canopy and local relief 513x513 None 1
+SplatAlpha 0 512x512 None 1
+ 4x4 HideAndDontSave 1
+3 1089 427 161
+Canopy and local relief 513x513 None 1
+SplatAlpha 0 512x512 None 1
+ 4x4 HideAndDontSave 1
+4 1090 427 161
+Canopy and local relief 513x513 None 1
+SplatAlpha 0 512x512 None 1
+ 4x4 HideAndDontSave 1
+5 1091 427 161
+Canopy and local relief 513x513 None 1
+SplatAlpha 0 512x512 None 1
+ 4x4 HideAndDontSave 1

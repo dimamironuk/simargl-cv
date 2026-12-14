@@ -1,0 +1,23 @@
+{
+  "best_weights": "D:\\Unity\\SIMARGL\\training\\best.pt",
+  "source_manifest": {
+    "selected_sources": [
+      "D:\\Unity\\SIMARGL\\GeneratedDatasets\\Photos\\Primitives\\dataset.yaml"
+    ],
+    "class_names": [
+      "geranium2",
+      "kalibr"
+    ],
+    "split": [
+      "D:\\Unity\\SIMARGL\\GeneratedDatasets\\Photos\\Primitives\\dataset.yaml: збережено наявний train/val split"
+    ],
+    "train_images": 39,
+    "train_labeled": 39,
+    "train_objects": 39,
+    "val_images": 9,
+    "val_labeled": 9,
+    "val_objects": 9
+  },
+  "run": "simargl_train_1797255020_928808",
+  "saved_at": "2026-12-14 15:32:26"
+}

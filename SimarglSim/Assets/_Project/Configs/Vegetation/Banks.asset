@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17cfa51917037444a841b1495858fa0, type: 3}
+  m_Name: Banks
+  m_EditorClassIdentifier: 
+  Clusters:
+  - Kind: 10
+    Variants:
+    - {fileID: 7090208936460821025, guid: 8cd12a3f8c940474fbc388de6bb5533d, type: 3}
+    - {fileID: 4396488095183078760, guid: 500701e66d2d1164b81bdc5859ccb17d, type: 3}
+    - {fileID: 5112237769067192487, guid: cde2cdb83f868cd469b8a62b595d5c4f, type: 3}
+    - {fileID: 7743846291331515370, guid: 24623388776da944ca8167eca20222c1, type: 3}
+    - {fileID: 6103717674445944242, guid: a76d2a1ea663e444d89117e3bb2f7b2a, type: 3}
+    Height: {x: 0.17, y: 0.68}
+    GroupsPer100m2: 0.23
+    GroupSize: 4
+    Burial: 0.29
+    MaxSlope: 55
+    WinterFraction: 1
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+  - Kind: 5
+    Variants:
+    - {fileID: 2264019814274193392, guid: 6e7b88a784c1c3c439f6dd9123e789ec, type: 3}
+    - {fileID: 7099544028477380947, guid: f90ffc01cd65d2a439a2015fa1132afc, type: 3}
+    Height: {x: 0.48, y: 1.56}
+    GroupsPer100m2: 0.76
+    GroupSize: 4
+    Burial: 0.09
+    MaxSlope: 33
+    WinterFraction: 0
+    Tint: {r: 0.86, g: 0.86, b: 0.76, a: 1}
+  - Kind: 12
+    Variants:
+    - {fileID: 7889433540848569345, guid: 698fa1041918e11439c57de5cbe368d7, type: 3}
+    Height: {x: 0.19, y: 0.69}
+    GroupsPer100m2: 2.2
+    GroupSize: 5
+    Burial: 0.11
+    MaxSlope: 33
+    WinterFraction: 0.05
+    Tint: {r: 0.92, g: 0.85, b: 0.78, a: 1}

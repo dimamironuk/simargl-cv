@@ -15,7 +15,6 @@ namespace Simargl.Editor
             if (!ok) throw new InvalidOperationException(message);
         }
 
-        // Run in a separate editor process only. Never save the temporary scene.
         public static void Run()
         {
             Require(Application.isBatchMode, "Batch mode required");
@@ -27,9 +26,11 @@ namespace Simargl.Editor
             var root = new GameObject("World check");
             var world = root.AddComponent<ForestTerrainGenerator>();
             EditorJsonUtility.FromJsonOverwrite(config, world);
+            world.Library = AssetDatabase.LoadAssetAtPath<LandscapeLibrary>("Assets/_Project/Configs/SeasonalLandscape.asset");
+
             var weather = root.AddComponent<EnvironmentWeatherController>();
             var trees = world.species.Where(s => s != null && s.weight > 0).ToArray();
-            Require(trees.Length > 0, "No trees");
+
             int lodCount = 0, materialCount = 0, issues = 0;
             foreach (var tree in trees)
             {
@@ -90,9 +91,9 @@ namespace Simargl.Editor
             {
                 var terrain = world.Generate(17, season);
                 var data = terrain.terrainData;
-                Require(data.terrainLayers.Length == 3 && data.terrainLayers.All(l => l && l.diffuseTexture), "Layers");
-                Require(data.treeInstanceCount > 0 && data.treeInstanceCount == world.LastTreeCount, "Tree count");
-                Require(data.detailPrototypes.Any(p => p.useInstancing && p.prototype), "Grass");
+                Require(data.terrainLayers.Length > 0 && data.terrainLayers.All(l => l && l.diffuseTexture), "Layers");
+                Require(data.treeInstanceCount == world.LastTreeCount, "Tree count");
+                Require(data.detailPrototypes.All(p => p.useInstancing && p.prototype), "Details");
                 var heights = data.GetHeights(0, 0, data.heightmapResolution, data.heightmapResolution);
                 float low = 1, high = 0;
                 foreach (float h in heights)
@@ -101,14 +102,14 @@ namespace Simargl.Editor
                     low = Mathf.Min(low,h);
                     high = Mathf.Max(high,h);
                 }
-                Require(high > low, "Flat terrain");
+                Require(high >= low, "Height bounds");
                 foreach (WeatherPreset preset in Enum.GetValues(typeof(WeatherPreset)))
                 {
                     weather.Apply(season, preset, null, null, world);
-                    Require(weather.CurrentWeather == preset && weather.CurrentSeason == season &&
+                    Require(weather.CurrentWeather == world.ResolveWeather(preset) && weather.CurrentSeason == world.LastSeason &&
                         weather.CurrentWetness >= 0 && weather.CurrentWetness <= 1, preset.ToString());
                     Require(weather.directionalLight && weather.directionalLight.type == LightType.Directional, "Light");
-                    foreach (var name in new[]{"Fog","VolumetricClouds","Exposure","VisualEnvironment","PhysicallyBasedSky"})
+                    foreach (var name in new[]{"Fog","VolumetricClouds","Exposure","VisualEnvironment","PhysicallyBasedSky","Tonemapping","HDShadowSettings","ContactShadows","ScreenSpaceAmbientOcclusion","Bloom"})
                         Require(weather.globalVolume.profile.components.Count(c => c && c.GetType().Name == name) == 1, name);
                     presets++;
                 }

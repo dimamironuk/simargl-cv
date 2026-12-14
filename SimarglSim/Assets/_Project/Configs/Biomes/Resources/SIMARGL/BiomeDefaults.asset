@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76dd5515c2964c2196b1adc14a8fece1, type: 3}
+  m_Name: BiomeDefaults
+  m_EditorClassIdentifier: 
+  Profiles:
+  - {fileID: 11400000, guid: ad669e0c7f842b446a52c21045e34100, type: 2}
+  - {fileID: 11400000, guid: 7a1e015e87737b64892d61986586da04, type: 2}
+  - {fileID: 11400000, guid: dc5f16b154d5203479a2ebc571ead83a, type: 2}
+  - {fileID: 11400000, guid: a6c0ce2987c87154db65f3722ac83d6b, type: 2}
+  - {fileID: 11400000, guid: 94f1ee4f601bf8a4a8b09d294972a7a5, type: 2}
+  - {fileID: 11400000, guid: ebb1efefaed769b40a52a0498891b5e1, type: 2}
+  - {fileID: 11400000, guid: adcfa532bb112f441a5db36f2cbcdc30, type: 2}
+  - {fileID: 11400000, guid: c8ec1ebe620d0af4d8f8bdac575e9033, type: 2}
+  - {fileID: 11400000, guid: 70ae371fe665ca340ae222d29b86fab9, type: 2}
+  - {fileID: 11400000, guid: 5b2c0fd0fd832514285686d2b890e03a, type: 2}

@@ -1,0 +1,5 @@
+cube
+sphere
+cylinder
+capsule
+torus

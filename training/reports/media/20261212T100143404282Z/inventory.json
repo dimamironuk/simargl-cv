@@ -1,0 +1,29 @@
+[
+  {
+    "path": "example.jpg",
+    "bytes": 24069,
+    "sha256": "1d17a9ff3537859abe2c008603d29d90cf43191ae77aa386167cc65e53ba03d9",
+    "width": 350,
+    "height": 200,
+    "mode": "RGB",
+    "preview": "preview-0.jpg",
+    "elapsed_ms": 11.428
+  },
+  {
+    "path": "example.json",
+    "bytes": 46,
+    "sha256": "06e674659e9cd59ee87acd755a7ca2ec72d1a156bc31b1955ae477c1c7699832",
+    "metadata_type": "dict",
+    "elapsed_ms": 0.329
+  },
+  {
+    "path": "icons.png",
+    "bytes": 112319,
+    "sha256": "a87b965a701de3dc31d7401e542b1fc946587f912c51d7a26e46ade9f098bd1a",
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA",
+    "preview": "preview-1.jpg",
+    "elapsed_ms": 7.111
+  }
+]

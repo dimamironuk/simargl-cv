@@ -14,6 +14,8 @@ namespace Simargl.Flight
             public string className;
             public GameObject prefab;
             [Min(1)] public int capacity = 2;
+            public FlightArchetype defaultArchetype = FlightArchetype.ReconUav;
+            public FlightProfile flightProfile;
         }
 
         public List<Entry> entries = new List<Entry>();
@@ -37,6 +39,20 @@ namespace Simargl.Flight
                 if (entry != null && entry.prefab && !ids.Contains(entry.classId)) ids.Add(entry.classId);
             ids.Sort();
             return ids.ToArray();
+        }
+
+        public FlightProfile GetProfile(int classId, out FlightArchetype fallback)
+        {
+            foreach (var entry in entries)
+            {
+                if (entry != null && entry.classId == classId)
+                {
+                    fallback = entry.defaultArchetype;
+                    return entry.flightProfile;
+                }
+            }
+            fallback = classId == 1 ? FlightArchetype.CruiseMissile : FlightArchetype.LoiteringMunition;
+            return null;
         }
 
         private void Start()
@@ -69,7 +85,7 @@ namespace Simargl.Flight
                     var children = new List<Pose>();
                     foreach (var child in instance.GetComponentsInChildren<Transform>(true))
                         if (child != instance.transform) children.Add(new Pose { Transform = child, Position = child.localPosition, Rotation = child.localRotation, Scale = child.localScale });
-                    poses.Add(instance,children);
+                    poses.Add(instance, children);
                     ResetInstance(instance);
                     queue.Enqueue(instance);
                 }
@@ -107,7 +123,7 @@ namespace Simargl.Flight
             foreach (var pose in poses[instance])
                 if (pose.Transform)
                 {
-                    pose.Transform.SetLocalPositionAndRotation(pose.Position,pose.Rotation);
+                    pose.Transform.SetLocalPositionAndRotation(pose.Position, pose.Rotation);
                     pose.Transform.localScale = pose.Scale;
                 }
             foreach (var body in instance.GetComponentsInChildren<Rigidbody>(true))

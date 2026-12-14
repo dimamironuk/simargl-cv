@@ -34,7 +34,7 @@ namespace Simargl.Flight
         public bool IsRunning { get; private set; }
         public int Completed { get; private set; }
         public string LastError { get; private set; }
-        public static string DatasetRoot => Path.Combine(Path.GetDirectoryName(Application.dataPath), "GeneratedDatasets");
+        public static string DatasetRoot => DatasetPaths.RootPath;
         public event Action Finished;
 
         private Coroutine routine;
@@ -52,6 +52,9 @@ namespace Simargl.Flight
         private Season oldSeason;
         private WeatherPreset oldWeather;
         private int oldSeed;
+        private BiomeProfile oldBiome;
+        private Camera displayCamera;
+        private PreviewForest captureForest;
         private bool worldSaved;
         private readonly List<Canvas> hiddenCanvases = new List<Canvas>();
         private LandscapePreview landscape;
@@ -155,13 +158,22 @@ namespace Simargl.Flight
                 int id = classId < 0 ? ids[rng.Next(ids.Length)] : classId;
                 instance = pool.Get(id);
                 var season = (Season)rng.Next(4);
-                var weather = (WeatherPreset)rng.Next(Enum.GetValues(typeof(WeatherPreset)).Length);
-                if (!terrain.ActiveTerrain || terrain.LastSeason != season) terrain.Generate(oldSeed, season);
+                captureForest?.Dispose();captureForest=null;
+                terrain.Generate(ForestTerrainGenerator.FreshSeed(),season);
+                season=terrain.LastSeason;var weather=terrain.RandomWeather(rng);
+                if(terrain.ActiveBiome && SystemInfo.supportsInstancing)
+                {
+                    try{captureForest=new PreviewForest(terrain.ActiveTerrain,cam,season,terrain.Library,terrain.ActivePropRules,terrain.ActiveBiome.Atmosphere);}
+                    catch(Exception ex){Debug.LogWarning(ex.Message,this);}
+                }
                 var ground = terrain.ActiveTerrain;
                 if (!ground) throw new InvalidOperationException("Terrain generation failed.");
                 var center = ground.GetPosition() + Vector3.Scale(ground.terrainData.size, new Vector3(.5f,0,.5f));
-                var pattern = (FlightPattern)rng.Next(4);
-                var motion = DroneFlightController.CreateSampleMotion(id, rng, pattern, ground, center);
+                environment.Apply(season, weather, cam, instance.transform, terrain);
+                var profileAsset = pool.GetProfile(id, out var fallbackArchetype);
+                var profileData = FlightProfileData.Resolve(profileAsset, fallbackArchetype);
+                var pattern = profileData.PickPattern(rng);
+                var motion = DroneFlightController.CreateSampleMotion(profileAsset, fallbackArchetype, rng, pattern, ground, center, FlightProfileData.CurrentGlobalWind());
                 float distance = SampleDistance(rng);
                 float azimuth = Range(rng, 0, 360), elevation = Range(rng, -55, 70);
                 Vector3 offset = Quaternion.Euler(-elevation, azimuth, 0) * Vector3.forward * distance;
@@ -173,7 +185,7 @@ namespace Simargl.Flight
                 float drift = Range(rng, -.28f, .28f);
                 cam.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(focus - eye));
                 if (negative) cam.transform.Rotate(0, cam.fieldOfView * 1.6f, 0, Space.Self);
-                environment.Apply(season, weather, cam, instance.transform, terrain);
+                environment.SetWeatherAnchor(cam, instance.transform);
                 environment.ApplyCaptureTime(rng.Next(5), cam, rng);
                 int frameCount = video ? rng.Next(150, 241) : 1;
                 if (video)
@@ -192,6 +204,7 @@ namespace Simargl.Flight
                         cam.transform.rotation = Quaternion.LookRotation(lookPoint - eye);
                         cam.transform.Rotate(0, negative ? cam.fieldOfView * 1.6f : drift * cam.fieldOfView, 0, Space.Self);
                     }
+                    captureForest?.Draw(cam);terrain.DrawBiomeDetails(cam);
                     progress.text = $"Прогрес {sample + 1} / {count}  |  [ESC] Зупинити";
                     yield return null;
                     if (cancel) break;
@@ -217,6 +230,13 @@ namespace Simargl.Flight
 
         private void Prepare()
         {
+            displayCamera=cam;
+            var captureObject=new GameObject("CaptureCamera"){hideFlags=HideFlags.DontSave};
+            cam=captureObject.AddComponent<Camera>();cam.CopyFrom(displayCamera);cam.transform.SetPositionAndRotation(displayCamera.transform.position,displayCamera.transform.rotation);
+            var hd=cam.GetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>();
+            if(!hd)hd=captureObject.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>();
+            if(displayCamera.TryGetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData>(out var sourceHd))sourceHd.CopyTo(hd);
+            if(displayCamera.targetTexture==null){displayCamera.enabled=true;displayCamera.targetDisplay=0;}
             oldPosition = cam.transform.position;
             oldRotation = cam.transform.rotation;
             oldTarget = cam.targetTexture;
@@ -227,6 +247,7 @@ namespace Simargl.Flight
             oldSeason = terrain.ActiveTerrain ? terrain.LastSeason : Season.Summer;
             oldWeather = environment.CurrentWeather;
             oldSeed = terrain.ActiveTerrain ? terrain.LastSeed : 17;
+            oldBiome=terrain.ActiveBiome;
             worldSaved = true;
             if (landscape) landscape.SuspendForCapture();
             int width = Mathf.Max(2, captureWidth / 2 * 2), height = Mathf.Max(2, captureHeight / 2 * 2);
@@ -408,6 +429,12 @@ namespace Simargl.Flight
                 cam.enabled = oldCameraEnabled;
             }
             cameraSaved = false;
+            captureForest?.Dispose();captureForest=null;
+            if(displayCamera)
+            {
+                if(cam && cam!=displayCamera){cam.targetTexture=null;cam.enabled=false;Destroy(cam.gameObject);}
+                cam=displayCamera;displayCamera=null;
+            }
             if (overlay) { overlay.SetActive(false); Destroy(overlay); }
             if (target) { target.Release(); Destroy(target); }
             if (pixels) Destroy(pixels);
@@ -418,9 +445,9 @@ namespace Simargl.Flight
             {
                 if (worldSaved && terrain && environment)
                 {
-                    if (!terrain.ActiveTerrain || terrain.LastSeason != oldSeason) terrain.Generate(oldSeed,oldSeason);
-                    environment.Apply(oldSeason,oldWeather,cam,null,terrain);
                     if (landscape) landscape.ResumeAfterCapture();
+                    else if (!terrain.ActiveTerrain || terrain.LastSeed!=oldSeed) terrain.Generate(oldSeed,oldSeason,oldBiome);
+                    environment.Apply(terrain.LastSeason,oldWeather,cam,null,terrain);
                 }
             }
             catch (Exception error) { LastError = error.Message; Debug.LogException(error,this); }

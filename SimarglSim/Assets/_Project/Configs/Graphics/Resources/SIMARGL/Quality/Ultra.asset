@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aab5fb4451f5ae4ab133eaa9a61480c, type: 3}
+  m_Name: Ultra
+  m_EditorClassIdentifier: 
+  Mode: 2
+  MeshDistance: 90
+  TreeDistance: 1100
+  GrassDistance: 70
+  ShadowDistance: 120
+  Cascades: 3
+  ShadowResolution: 2048
+  LodBias: 0.82
+  ParallaxDistance: 7
+  CloudSteps: 80
+  RippleDistance: 38
+  CloudShadows: 1
+  ContactShadows: 1
+  VolumetricFog: 1
+  Reflections: 1
+  Caustics: 1
+  PixelError: 2
+  SurfaceDistance: 850

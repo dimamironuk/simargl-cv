@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aab5fb4451f5ae4ab133eaa9a61480c, type: 3}
+  m_Name: Performance
+  m_EditorClassIdentifier: 
+  Mode: 1
+  MeshDistance: 42
+  TreeDistance: 490
+  GrassDistance: 22
+  ShadowDistance: 54
+  Cascades: 2
+  ShadowResolution: 1024
+  LodBias: 0.38
+  ParallaxDistance: 0
+  CloudSteps: 32
+  RippleDistance: 0
+  CloudShadows: 0
+  ContactShadows: 0
+  VolumetricFog: 0
+  Reflections: 0
+  Caustics: 0
+  PixelError: 5
+  SurfaceDistance: 210

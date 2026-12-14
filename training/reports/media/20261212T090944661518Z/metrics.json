@@ -1,0 +1,11 @@
+{
+  "files": 802,
+  "bytes": 432533425,
+  "empty_files": 61,
+  "errors": 0,
+  "duplicates": 392,
+  "elapsed_s": 9.0609,
+  "cpu_s": 8.8438,
+  "rss_bytes": 32235520,
+  "peak_bytes": 38789120
+}

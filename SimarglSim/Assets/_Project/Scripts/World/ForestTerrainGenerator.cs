@@ -1,3 +1,5 @@
+using Unity.Collections;
+using Unity.Jobs;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,7 +25,7 @@ namespace Simargl.World
     }
 
     [DisallowMultipleComponent]
-    public sealed class ForestTerrainGenerator : MonoBehaviour
+    public sealed partial class ForestTerrainGenerator : MonoBehaviour
     {
         [Header("Terrain")]
         [Min(33)] public int heightmapRes = 513;
@@ -62,6 +64,7 @@ namespace Simargl.World
         [Range(0, 32)] public int summerGrassDensity = 15;
         [Range(0, 32)] public int winterGrassDensity = 2;
 
+        public LandscapeLibrary Library { get; set; }
         private Terrain _activeTerrain;
         private TerrainData _activeData;
         private GameObject _generatedTerrainObject;
@@ -162,10 +165,33 @@ namespace Simargl.World
             return count;
         }
 
-        public Terrain Generate(int seed, Season season)
+        private static readonly HashSet<int> usedSeeds = new HashSet<int>();
+
+        internal static int FreshSeed()
         {
+            int candidate;
+            do { candidate = Guid.NewGuid().GetHashCode() ^ Environment.TickCount; }
+            while (candidate == 0 || candidate == int.MinValue || !usedSeeds.Add(Math.Abs(candidate)));
+            return candidate;
+        }
+
+        public Terrain Generate(int seed, Season season, BiomeProfile requested = null)
+        {
+            if(generating)throw new InvalidOperationException("Ландшафт уже створюється.");
+            generating=true;
+            try { return BuildTerrain(seed,season,requested); }
+            catch { ClearGeneratedWorld();throw; }
+            finally { generating=false; }
+        }
+
+        private bool generating;
+        private Terrain BuildTerrain(int seed,Season season,BiomeProfile requested)
+        {
+            var chosen = ChooseBiome(seed, requested);
             ClearGeneratedWorld();
             LastSeed = seed;
+            ActiveBiome = chosen;
+            if (chosen) season = chosen.VisualSeason;
             LastSeason = season;
 
             System.Random rng = new System.Random(seed);
@@ -177,13 +203,30 @@ namespace Simargl.World
             _activeData.heightmapResolution = resolution;
             _activeData.alphamapResolution = Mathf.Clamp(Mathf.ClosestPowerOfTwo(resolution - 1), 128, 1024);
             _activeData.baseMapResolution = Mathf.Clamp(Mathf.ClosestPowerOfTwo(resolution - 1), 128, 1024);
-            _activeData.size = new Vector3(Mathf.Max(100f, size.x), Mathf.Max(20f, size.y), Mathf.Max(100f, size.z));
+            _activeData.size = new Vector3(Mathf.Max(100f, size.x), Mathf.Max(20f,ActiveBiome && ActiveBiome.Composition.ReliefMetres>0?ActiveBiome.Composition.ReliefMetres:size.y), Mathf.Max(100f, size.z));
 
-            GenerateHeights(_activeData, resolution, rng);
-            ApplyLayers(_activeData, season, rng);
-            PopulateTrees(_activeData, season, rng);
-            if (generateGrass)
-                PopulateGrass(_activeData, season, rng);
+            try
+            {
+                if (ActiveBiome)
+                {
+                    BuildBiomeHeights(_activeData,resolution,rng);
+                    BuildBiomeLayers(_activeData,rng);
+                    LastTreeCount=0;
+                    if(ActiveBiome.Vegetation.Enabled)
+                    {
+                        BuildBiomeProps(_activeData,rng);
+                        if (generateGrass) BuildBiomeDetails(_activeData,rng);
+                    }
+                }
+                else
+                {
+                    GenerateHeights(_activeData,resolution,rng);
+                    ApplyLayers(_activeData,season,rng);
+                    PopulateTrees(_activeData,season,rng);
+                    if (generateGrass) PopulateGrass(_activeData,season,rng);
+                }
+            }
+            catch { ClearGeneratedWorld(); throw; }
 
             _generatedTerrainObject = Terrain.CreateTerrainGameObject(_activeData);
             _generatedTerrainObject.name = "GeneratedTerrain";
@@ -191,45 +234,162 @@ namespace Simargl.World
             _generatedTerrainObject.transform.localPosition = Vector3.zero;
             _activeTerrain = _generatedTerrainObject.GetComponent<Terrain>();
             _activeTerrain.heightmapPixelError = 2.5f;
-            _activeTerrain.basemapDistance = 2500f;
-            _activeTerrain.detailObjectDistance = grassDistanceMeters;
+            _activeTerrain.basemapDistance = 235f;
+            if(ActiveBiome) _generatedTerrainObject.AddComponent<LandscapeSurface>().Initialize(_activeTerrain,ActiveBiome,GraphicsProfile);
+            if(ActiveBiome && ActiveBiome.Water.Profile)_generatedTerrainObject.AddComponent<LandscapeWater>().Build(_activeTerrain,ActiveBiome.Water);
+            _activeTerrain.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (Library && Library.hills && (!ActiveBiome || (ActiveBiome.Atmosphere != null && ActiveBiome.Atmosphere.GenerateHorizon)))
+            {
+                var hills = _generatedTerrainObject.AddComponent<Horizon>();
+                hills.Build(_activeData,Library.hills,season,seed,ActiveBiome);
+                if(Library.seasons!=null && Library.seasons.Length>(int)season)Shader.SetGlobalColor("_SIMARGL_Palette",Library.seasons[(int)season]);
+            }
+            if (ActiveBiome) Shader.SetGlobalColor("_SIMARGL_Palette",ActiveBiome.Atmosphere?.VegetationTint ?? Color.white);
+            _activeTerrain.detailObjectDistance = ActiveBiome ? biomeDetailDistance : Mathf.Min(grassDistanceMeters,43);
             _activeTerrain.detailObjectDensity = 1f;
             _activeTerrain.treeDistance = Mathf.Max(500f, treeRenderDistance);
-            _activeTerrain.treeBillboardDistance = Mathf.Clamp(billboardDistance, 0f, _activeTerrain.treeDistance);
+            _activeTerrain.treeBillboardDistance = Mathf.Clamp(ActiveBiome && activePropRules.Count>0 ? System.Linq.Enumerable.Min(activePropRules,r=>r.BillboardDistance) : billboardDistance, 0f, _activeTerrain.treeDistance);
             _activeTerrain.treeCrossFadeLength = 55f;
-            _activeTerrain.treeMaximumFullLODCount = Mathf.Clamp(LastTreeCount, 20000, 50000);
+            _activeTerrain.treeMaximumFullLODCount = Mathf.Clamp(LastTreeCount, 0, 3000);
             _activeTerrain.drawTreesAndFoliage = true;
             _activeTerrain.drawInstanced = true;
             _activeTerrain.Flush();
-
+            if(Application.isPlaying && ActiveBiome && activeDetailRules.Count>0 && SystemInfo.supportsInstancing)
+            {
+                var details=_generatedTerrainObject.AddComponent<BiomeDetailRenderer>();
+                try{details.Initialize(_activeTerrain,activeDetailRules,ActiveBiome);
+                details.DistanceLimit=GraphicsProfile.GrassDistance;}
+                catch(Exception ex){DestroyRuntimeObject(details);_activeTerrain.detailObjectDistance=biomeDetailDistance;Debug.LogWarning(ex.Message,this);}
+            }
+            if(Application.isPlaying && ActiveBiome && ActiveBiome.Vegetation.Enabled && ActiveBiome.Understory && SystemInfo.supportsInstancing)
+                _generatedTerrainObject.AddComponent<UnderstoryRenderer>().Initialize(this,_activeTerrain);
             return _activeTerrain;
+        }
+
+        private sealed class LandscapeState
+        {
+            public Terrain Terrain;
+            public TerrainData Data;
+            public TerrainLayer[] Layers;
+            public Season Season;
+            public int Seed, Trees;
+            public float OffsetX, OffsetZ;
+            public BiomeProfile Biome;
+            public Vector2[] Clearings;
+            public BiomePropRule[] Props;
+            public BiomeDetailRule[] Details;
+            public TerrainLayerRule[] Rules;
+            public Vector4[] MaskMin, MaskMax, Diffuse;
+            public float[] Smoothness;
+            public float[,,] Splat;
+            public float Snow, Wetness, DetailDistance;
+            public int SnowIndex, PuddleIndex;
+        }
+
+        private LandscapeState landscape;
+
+        internal void RememberLandscape()
+        {
+            if (landscape != null || !_activeTerrain || !_activeData) return;
+            landscape = new LandscapeState
+            {
+                Terrain = _activeTerrain, Data = _activeData,
+                Layers = _activeRuntimeLayers.ToArray(),
+                Season = LastSeason, Seed = LastSeed, Trees = LastTreeCount,
+                OffsetX = _forestOffX, OffsetZ = _forestOffZ,
+                Biome=ActiveBiome, Clearings=clearings.ToArray(), Props=activePropRules.ToArray(), Details=activeDetailRules.ToArray(), Rules=activeLayerRules.ToArray(),
+                MaskMin=layerMaskMin.ToArray(), MaskMax=layerMaskMax.ToArray(), Diffuse=layerDiffuse.ToArray(), Smoothness=layerSmoothness.ToArray(),
+                Splat=baseSplat, Snow=previousSnow,Wetness=previousWetness, DetailDistance=biomeDetailDistance, SnowIndex=snowIndex,PuddleIndex=puddleIndex
+            };
+        }
+
+        internal void RestoreLandscape()
+        {
+            var saved = landscape;
+            if (saved == null) return;
+            if (!saved.Terrain || !saved.Data)
+            {
+                landscape = null;
+                ReleaseLandscape(saved);
+                return;
+            }
+            if (saved.Terrain == _activeTerrain)
+            {
+                landscape = null;
+                return;
+            }
+            ClearGeneratedWorld();
+            landscape = null;
+            _activeTerrain = saved.Terrain;
+            _activeData = saved.Data;
+            _generatedTerrainObject = _activeTerrain.gameObject;
+            _activeRuntimeLayers.AddRange(saved.Layers);
+            LastSeed = saved.Seed;
+            LastSeason = saved.Season;
+            LastTreeCount = saved.Trees;
+            _forestOffX = saved.OffsetX;
+            _forestOffZ = saved.OffsetZ;
+            ActiveBiome=saved.Biome;
+            clearings.AddRange(saved.Clearings);activePropRules.AddRange(saved.Props);activeDetailRules.AddRange(saved.Details);activeLayerRules.AddRange(saved.Rules);
+            layerMaskMin.AddRange(saved.MaskMin);layerMaskMax.AddRange(saved.MaskMax);layerDiffuse.AddRange(saved.Diffuse);layerSmoothness.AddRange(saved.Smoothness);
+            baseSplat=saved.Splat;previousSnow=saved.Snow;previousWetness=saved.Wetness;biomeDetailDistance=saved.DetailDistance;snowIndex=saved.SnowIndex;puddleIndex=saved.PuddleIndex;
+            if(ActiveBiome)Shader.SetGlobalColor("_SIMARGL_Palette",ActiveBiome.Atmosphere?.VegetationTint ?? Color.white);
+            _generatedTerrainObject.SetActive(true);
+        }
+
+        private static void ReleaseGeneratedData(TerrainData data)
+        {
+            if(!data)return;
+#if UNITY_EDITOR
+            if(UnityEditor.EditorUtility.IsPersistent(data))return;
+#endif
+            var maps=data.alphamapTextures;
+            DestroyRuntimeObject(data);
+            foreach(var map in maps)
+            {
+                if(!map)continue;
+#if UNITY_EDITOR
+                if(UnityEditor.EditorUtility.IsPersistent(map))continue;
+#endif
+                DestroyRuntimeObject(map);
+            }
+        }
+
+        private void ReleaseLandscape(LandscapeState saved)
+        {
+            if (saved.Terrain) DestroyRuntimeObject(saved.Terrain.gameObject);
+            ReleaseGeneratedData(saved.Data);
+            foreach (var layer in saved.Layers)
+                if (layer) DestroyRuntimeObject(layer);
         }
 
         public void ClearGeneratedWorld()
         {
+            if (landscape != null && _activeTerrain && landscape.Terrain == _activeTerrain)
+            {
+                _generatedTerrainObject.SetActive(false);
+                _generatedTerrainObject = null;
+                _activeTerrain = null;
+                _activeData = null;
+                _activeRuntimeLayers.Clear();
+                ResetBiomeState();
+                LastTreeCount = 0;
+                return;
+            }
             if (_generatedTerrainObject != null)
             {
+                _generatedTerrainObject.SetActive(false);
+                if(_generatedTerrainObject.TryGetComponent<TerrainCollider>(out var collider))collider.terrainData=null;
                 if (_activeTerrain != null)
                 {
-                    _activeTerrain.Flush();
                     _activeTerrain.terrainData = null;
                 }
                 DestroyRuntimeObject(_generatedTerrainObject);
                 _generatedTerrainObject = null;
             }
-            else
-            {
-                for (int i = transform.childCount - 1; i >= 0; i--)
-                {
-                    Transform child = transform.GetChild(i);
-                    if (child != null && child.name == "GeneratedTerrain")
-                        DestroyRuntimeObject(child.gameObject);
-                }
-            }
-
             if (_activeData != null)
             {
-                DestroyRuntimeObject(_activeData);
+                ReleaseGeneratedData(_activeData);
                 _activeData = null;
             }
 
@@ -238,21 +398,27 @@ namespace Simargl.World
             _activeRuntimeLayers.Clear();
 
             _activeTerrain = null;
+            ResetBiomeState();
             LastTreeCount = 0;
         }
 
-        public void ApplyWeatherSurface(float wetness)
+        public void ApplyWeatherSurface(float wetness, float snow = 0)
         {
+            if (ActiveBiome) { ApplyBiomeSurface(wetness,snow); return; }
             float value = Mathf.Clamp01(wetness);
             float smoothness = Mathf.Lerp(0.05f, 0.58f, value);
+            float puddles = Mathf.InverseLerp(.26f,.65f,value);
             for (int i = 0; i < _activeRuntimeLayers.Count; i++)
             {
                 TerrainLayer layer = _activeRuntimeLayers[i];
                 if (layer != null)
                 {
-                    layer.smoothness = smoothness;
+                    layer.smoothness = i==3 ? Mathf.Lerp(.16f,.91f,puddles) : smoothness;
+                    layer.maskMapRemapMin = new Vector4(0,.28f,0,i==3 ? Mathf.Lerp(.10f,.86f,puddles) : .035f+value*.18f);
+                    layer.maskMapRemapMax = new Vector4(0,1,1,i==3 ? Mathf.Lerp(.31f,.92f,puddles) : .28f+value*.32f);
                     float brightness = 1f - value * .28f;
-                    layer.diffuseRemapMax = new Vector4(brightness,brightness,brightness,1f);
+                    Color tint = i==1 && Library ? Library.seasons[(int)LastSeason] : Color.white;
+                    layer.diffuseRemapMax = new Vector4(brightness*tint.r,brightness*tint.g,brightness*tint.b,1);
                 }
             }
 
@@ -262,69 +428,20 @@ namespace Simargl.World
 
         private void GenerateHeights(TerrainData data, int resolution, System.Random rng)
         {
-            float[,] heights = new float[resolution, resolution];
-            float offsetX = NextFloat(rng) * 10000f;
-            float offsetZ = NextFloat(rng) * 10000f;
-            float warpX = NextFloat(rng) * 10000f;
-            float warpZ = NextFloat(rng) * 10000f;
-            float valleyX = NextFloat(rng) * 10000f;
-            float valleyZ = NextFloat(rng) * 10000f;
-            float ridgeX = NextFloat(rng) * 10000f;
-            float ridgeZ = NextFloat(rng) * 10000f;
-            float microX = NextFloat(rng) * 10000f;
-            float microZ = NextFloat(rng) * 10000f;
-
-            for (int z = 0; z < resolution; z++)
+            var heights = new float[resolution,resolution];
+            using (var samples = new NativeArray<float>(resolution*resolution,Allocator.TempJob))
             {
-                float nz = z / (float)(resolution - 1);
-                for (int x = 0; x < resolution; x++)
+                var job = new TerrainHeightJob
                 {
-                    float nx = x / (float)(resolution - 1);
-                    float domainX = (Mathf.PerlinNoise(nx * 2.35f + warpX, nz * 2.35f + warpZ) - 0.5f) * 0.19f;
-                    float domainZ = (Mathf.PerlinNoise(nx * 2.35f + warpX + 193.7f, nz * 2.35f + warpZ + 71.3f) - 0.5f) * 0.19f;
-                    float qx = nx + domainX;
-                    float qz = nz + domainZ;
-                    float fbm = DomainWarpedFbm(qx, qz, offsetX, offsetZ);
-                    float ridgedSource = Mathf.PerlinNoise(qx * hillScale * 1.8f + ridgeX, qz * hillScale * 1.8f + ridgeZ);
-                    float ridges = Mathf.Pow(1f - Mathf.Abs(ridgedSource * 2f - 1f), 1.65f);
-                    float valleySource = Mathf.PerlinNoise(qx * 4.7f + valleyX, qz * 4.7f + valleyZ);
-                    float valleyDistance = Mathf.Abs(valleySource - 0.5f);
-                    float channel = 1f - Mathf.SmoothStep(0.018f, 0.095f, valleyDistance);
-                    float channelBank = 1f - Mathf.SmoothStep(0.075f, 0.22f, valleyDistance);
-                    float micro = (Mathf.PerlinNoise(nx * 88f + microX, nz * 88f + microZ) - 0.5f) * 0.018f;
-                    float lowFrequency = Mathf.PerlinNoise(qx * 1.2f + offsetX * 0.17f, qz * 1.2f + offsetZ * 0.17f);
-                    float broadTerrain = fbm * 0.58f + lowFrequency * 0.14f + ridges * 0.28f;
-                    float height = 0.11f + broadTerrain * hillHeight * 0.83f;
-                    height -= channel * 0.105f * hillHeight;
-                    height -= channelBank * 0.025f * hillHeight;
-                    height += micro;
-                    float edgeDistance = Mathf.Min(Mathf.Min(nx, 1f - nx), Mathf.Min(nz, 1f - nz));
-                    float edgeBlend = Mathf.SmoothStep(0f, 0.09f, edgeDistance);
-                    height = Mathf.Lerp(0.12f, height, edgeBlend);
-                    heights[z, x] = Mathf.Clamp01(height);
-                }
+                    resolution=resolution, heights=samples, octaves=Mathf.Clamp(octaves,2,8),
+                    scale=hillScale, amplitude=hillHeight,
+                    seed=new Unity.Mathematics.float2(NextFloat(rng),NextFloat(rng))*500
+                };
+                job.Schedule(samples.Length,128).Complete();
+                for (int z=0;z<resolution;z++)
+                for (int x=0;x<resolution;x++) heights[z,x]=samples[z*resolution+x];
             }
-
-            data.SetHeights(0, 0, heights);
-        }
-
-        private float DomainWarpedFbm(float x, float z, float offsetX, float offsetZ)
-        {
-            float amplitude = 1f;
-            float frequency = Mathf.Max(0.1f, hillScale);
-            float sum = 0f;
-            float normalizer = 0f;
-
-            for (int octave = 0; octave < Mathf.Max(2, octaves); octave++)
-            {
-                float sample = Mathf.PerlinNoise(x * frequency + offsetX + octave * 113.1f, z * frequency + offsetZ + octave * 59.7f);
-                sum += sample * amplitude;
-                normalizer += amplitude;
-                amplitude *= 0.49f;
-                frequency *= 2.08f;
-            }
-
-            return normalizer > 0f ? sum / normalizer : 0.5f;
+            data.SetHeights(0,0,heights);
         }
 
         private void ApplyLayers(TerrainData data, Season season, System.Random rng)
@@ -332,7 +449,8 @@ namespace Simargl.World
             TerrainLayer groundLayer = CreateRuntimeLayer(0, season, ResolveTerrainTexture(0), "SIMARGL_Ground");
             TerrainLayer grassLayer = CreateRuntimeLayer(1, season, ResolveTerrainTexture(1), "SIMARGL_Grass");
             TerrainLayer snowLayer = CreateRuntimeLayer(2, season, ResolveTerrainTexture(2), "SIMARGL_Snow");
-            TerrainLayer[] activeLayers = new TerrainLayer[] { groundLayer, grassLayer, snowLayer };
+            var soilLayer = CreateRuntimeLayer(3,season,ResolveTerrainTexture(3),"Wet soil");
+            TerrainLayer[] activeLayers = { groundLayer, grassLayer, snowLayer, soilLayer };
             data.terrainLayers = activeLayers;
 
             int alphaResolution = data.alphamapResolution;
@@ -378,7 +496,14 @@ namespace Simargl.World
                         dirt = Mathf.Max(0f, 1f - snow - grass);
                     }
 
-                    float total = Mathf.Max(0.0001f, dirt + grass + snow);
+                    float basin = 1f-Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.10f,.19f,normalizedHeight));
+                    float mud = Mathf.Clamp01(basin*(1f-steepness/14f)*1.3f + Mathf.Max(0,.12f-Mathf.Abs(finePatch-.5f)))* (1-snow);
+                    float floor = Mathf.Max(dirt,forestFloor*.72f*(1-snow));
+                    dirt = floor*(1-mud);
+                    grass = Mathf.Max(0,1-snow-dirt-mud);
+                    splat[z,x,3] = mud;
+                    float total = Mathf.Max(.0001f,dirt+grass+snow+mud);
+                    splat[z,x,3] /= total;
                     splat[z, x, 0] = dirt / total;
                     splat[z, x, 1] = grass / total;
                     splat[z, x, 2] = snow / total;
@@ -390,13 +515,15 @@ namespace Simargl.World
 
         private TerrainLayer CreateRuntimeLayer(int index, Season season, Texture2D texture, string layerName)
         {
-            TerrainLayer source = layers != null && layers.Length > index ? layers[index] : null;
+            TerrainLayer source = layers != null && layers.Length > index && layers[index] ? layers[index] : Library && Library.layers != null && Library.layers.Length > index ? Library.layers[index] : null;
             TerrainLayer layer = new TerrainLayer();
-            layer.name = index == 2 ? "Layer_Snow" : layerName + "_" + season;
+            layer.name = source ? source.name : index == 2 ? "Layer_Snow" : layerName + "_" + season;
             layer.diffuseTexture = texture;
             layer.normalMapTexture = source != null ? source.normalMapTexture : null;
+            if (source) layer.maskMapTexture = source.maskMapTexture;
+            layer.normalScale = .7f;
             layer.tileOffset = source != null ? source.tileOffset : Vector2.zero;
-            layer.tileSize = autoTuneLayerTiling ? new Vector2(25f, 25f) * Mathf.Max(0.1f, terrainTextureScale) : (source != null ? source.tileSize : new Vector2(25f, 25f));
+            layer.tileSize = autoTuneLayerTiling ? new Vector2(4.5f, 4.5f) * Mathf.Max(0.1f, terrainTextureScale) : (source != null ? source.tileSize : new Vector2(4.5f, 4.5f));
             layer.metallic = 0f;
             layer.smoothness = 0.05f;
             layer.specular = source != null ? source.specular : new Color(0.04f, 0.04f, 0.04f, 1f);
@@ -406,9 +533,11 @@ namespace Simargl.World
 
         private Texture2D ResolveTerrainTexture(int index)
         {
+            if (index==3) index = 0;
             if (layers != null && layers.Length > index && layers[index] != null && layers[index].diffuseTexture != null)
                 return layers[index].diffuseTexture;
 
+            if (Library && Library.layers != null && Library.layers.Length > index && Library.layers[index] && Library.layers[index].diffuseTexture) return Library.layers[index].diffuseTexture;
             if (findTexturesInResources)
             {
                 string[] terms = index == 0 ? new[] { "ground", "dirt", "soil", "terrain" } : index == 1 ? new[] { "grass", "meadow", "field" } : new[] { "snow", "ice" };
@@ -417,6 +546,7 @@ namespace Simargl.World
                     return found;
             }
 
+            if (!createProceduralFallback || !CreateProceduralFallbacks) return null;
             string key = index == 0 ? "ground" : index == 1 ? "grass_" + LastSeason : "snow";
             Texture2D cached;
             if (_generatedTextures.TryGetValue(key, out cached) && cached != null)
@@ -528,8 +658,8 @@ namespace Simargl.World
                         continue;
 
                     validSpecies.Add(candidate);
-                    // Terrain expects the LODGroup on the prototype root. Keep the
-                    // assigned wrapper (and its material overrides) in Species.
+
+
                     var groups = candidate.prefab.GetComponentsInChildren<LODGroup>(true);
                     var prototypeRoot = groups.Length == 1 ? groups[0].gameObject : candidate.prefab;
                     prototypes.Add(new TreePrototype { prefab = prototypeRoot, bendFactor = 0.12f });
@@ -619,7 +749,7 @@ namespace Simargl.World
         private static void EnforceSpacing(List<TreeInstance> trees, Vector3 size, float spacing)
         {
             if (spacing <= 0f) return;
-            // With a cell diagonal below the minimum distance, one point per cell suffices.
+
             float cell = spacing * .7f;
             var occupied = new Dictionary<Vector2Int, Vector2>(trees.Count);
             int keep = 0;
@@ -735,12 +865,13 @@ namespace Simargl.World
 
         private void PopulateGrass(TerrainData data, Season season, System.Random rng)
         {
-            GameObject prototype = ResolveGrassPrototype();
+            bool libraryGrass=Library && Library.grass!=null && Library.grass.Length>0 && Library.grass[0];
+            GameObject prototype = libraryGrass ? Library.grass[0] : ResolveGrassPrototype();
             if (prototype == null)
                 return;
 
             int resolution = Mathf.Clamp(Mathf.RoundToInt(detailRes / 16f) * 16, 64, 1024);
-            // Each density cell stores tuft counts, not fractional area coverage.
+
             data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
             data.SetDetailResolution(resolution, 16);
             Color healthy;
@@ -779,9 +910,20 @@ namespace Simargl.World
                 maxHeight = season == Season.Winter ? 0.35f : 1.25f,
                 noiseSpread = 0.55f
             };
-            data.detailPrototypes = new[] { detail };
+            var types = new DetailPrototype[libraryGrass ? Library.grass.Length : 1];
+            for (int i=0;i<types.Length;i++)
+            {
+                var variant = new DetailPrototype(detail);
+                variant.prototype = libraryGrass ? Library.grass[i] : prototype;
+                variant.noiseSeed = (LastSeed+i*179)&65535;
+                variant.positionJitter = .97f;
+                variant.noiseSpread = .24f+i*.21f;
+                types[i]=variant;
+            }
+            data.detailPrototypes = types;
 
-            int[,] densityMap = new int[resolution, resolution];
+            int[][,] maps = new int[types.Length][,];
+            for(int i=0;i<maps.Length;i++) maps[i]=new int[resolution,resolution];
             float offsetX = NextFloat(rng) * 5000f;
             float offsetZ = NextFloat(rng) * 5000f;
             int maxDensity = season == Season.Winter ? winterGrassDensity : summerGrassDensity;
@@ -795,7 +937,7 @@ namespace Simargl.World
                     float nx = x / (float)(resolution - 1);
                     if (data.GetSteepness(nx, nz) > maxSlopeDeg + 8f)
                     {
-                        densityMap[z, x] = 0;
+
                         continue;
                     }
 
@@ -804,12 +946,15 @@ namespace Simargl.World
                     float patch = Mathf.PerlinNoise(nx * 30f + offsetX, nz * 30f + offsetZ);
                     float dirtMask = Mathf.Clamp01((data.GetSteepness(nx, nz) - 12f) / 26f);
                     float density = Mathf.Clamp01((patch - 0.13f) / 0.87f) * (1f - dirtMask) * forestReduction;
-                    densityMap[z, x] = Mathf.Clamp(Mathf.RoundToInt(density * maxDensity), 0,
-                        Mathf.Min(maxDensity, data.maxDetailScatterPerRes));
+                    int total = Mathf.Clamp(Mathf.RoundToInt((.26f+density)*maxDensity*1.68f),0,data.maxDetailScatterPerRes);
+                    int tuft = maps.Length==1 ? 0 : Mathf.RoundToInt(total*(.12f+.34f*patch));
+                    int blades = maps.Length<3 ? 0 : Mathf.RoundToInt(total*(.09f+.18f*(1-patch)));
+                    maps[0][z,x]=total-tuft-blades;
+                    if(maps.Length>1) maps[1][z,x]=tuft; if(maps.Length>2) maps[2][z,x]=blades;
                 }
             }
 
-            data.SetDetailLayer(0, 0, 0, densityMap);
+            for(int i=0;i<maps.Length;i++) data.SetDetailLayer(0,0,i,maps[i]);
         }
 
         private GameObject ResolveGrassPrototype()
@@ -849,7 +994,10 @@ namespace Simargl.World
 
             Texture2D bladeTexture = grassTexture;
             if (bladeTexture == null)
-                bladeTexture = CreateGrassAlphaTexture();
+            {
+                if (!_generatedTextures.TryGetValue("grass_alpha",out bladeTexture) || !bladeTexture)
+                    bladeTexture = CreateGrassAlphaTexture();
+            }
             if (_runtimeGrassMaterial.HasProperty("_BaseColorMap"))
                 _runtimeGrassMaterial.SetTexture("_BaseColorMap", bladeTexture);
             else if (_runtimeGrassMaterial.HasProperty("_MainTex"))
@@ -954,8 +1102,10 @@ namespace Simargl.World
 
         private static void DestroyRuntimeObject(UnityEngine.Object target)
         {
-            if (target == null)
-                return;
+            if (target == null)return;
+#if UNITY_EDITOR
+            if(UnityEditor.EditorUtility.IsPersistent(target))return;
+#endif
             if (Application.isPlaying)
                 Destroy(target);
             else
@@ -964,6 +1114,8 @@ namespace Simargl.World
 
         private void OnDestroy()
         {
+            if (landscape != null && landscape.Data != _activeData) ReleaseLandscape(landscape);
+            landscape = null;
             ClearGeneratedWorld();
             if (_runtimeGrassPrefab != null)
                 DestroyRuntimeObject(_runtimeGrassPrefab);
@@ -980,3 +1132,4 @@ namespace Simargl.World
         }
     }
 }
+

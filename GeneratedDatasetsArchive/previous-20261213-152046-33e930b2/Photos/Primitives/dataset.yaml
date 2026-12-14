@@ -1,0 +1,4 @@
+path: 'D:/Unity/SIMARGL/GeneratedDatasets/Photos/Primitives'
+train: train.txt
+val: val.txt
+names: ['Cube', 'Sphere', 'Capsule']
